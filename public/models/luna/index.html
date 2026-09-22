@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#172321" />
+  <title>Hana no Shima — an island in bloom</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+    :root { color-scheme: dark; --ink: #f5ead9; --muted: #c9bdb0; --gold: #d9b77e; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #172321; }
+    body { color: var(--ink); font-family: 'DM Sans', sans-serif; }
+    #scene { position: fixed; inset: 0; background: radial-gradient(ellipse 39% 57% at 58% 43%, #927166 0%, #5a6256 48%, transparent 100%), linear-gradient(145deg, #172624 0%, #293b35 52%, #3d4237 100%); }
+    #scene canvas { display: block; width: 100%; height: 100%; }
+    .veil { position: fixed; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(13,25,24,.72) 0%, rgba(13,25,24,.36) 31%, transparent 63%), linear-gradient(0deg, rgba(11,20,20,.36), transparent 28%); }
+    header { position: absolute; top: 38px; left: clamp(24px, 6vw, 92px); display: flex; align-items: center; gap: 12px; color: var(--gold); letter-spacing: .2em; text-transform: uppercase; font-size: 10px; }
+    header .seal { display: grid; place-items: center; border: 1px solid rgba(217,183,126,.55); width: 30px; height: 30px; border-radius: 50%; font-family: serif; font-size: 15px; letter-spacing: 0; }
+    main { position: absolute; left: clamp(24px, 8.4vw, 132px); top: 50%; transform: translateY(-52%); width: min(410px, 39vw); pointer-events: none; }
+    .eyebrow { display: flex; align-items: center; gap: 13px; color: #dfb982; font-size: 10px; letter-spacing: .25em; text-transform: uppercase; }
+    .eyebrow::before { content: ''; width: 28px; height: 1px; background: currentColor; }
+    h1 { font: 500 clamp(48px, 6.1vw, 82px)/.99 'Playfair Display', Georgia, serif; letter-spacing: -.055em; margin: 22px 0 19px; }
+    h1 em { font-weight: 500; color: #e5b6ad; }
+    .intro { margin: 0; max-width: 335px; font-size: 13px; line-height: 1.85; color: rgba(245,234,217,.75); }
+    .caption { display: flex; align-items: center; gap: 14px; margin-top: 33px; color: rgba(245,234,217,.67); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+    .caption span { color: #d9b77e; font-size: 17px; }
+    footer { position: absolute; bottom: 32px; left: clamp(24px, 6vw, 92px); right: clamp(24px, 6vw, 92px); display: flex; justify-content: space-between; align-items: end; color: rgba(245,234,217,.64); font-size: 9px; letter-spacing: .16em; text-transform: uppercase; }
+    .hint { display: flex; align-items: center; gap: 10px; }
+    .mouse { width: 17px; height: 24px; border: 1px solid rgba(245,234,217,.55); border-radius: 10px; position: relative; }
+    .mouse::after { content: ''; position: absolute; top: 4px; left: 7px; height: 4px; width: 1px; background: var(--gold); }
+    .controls { display: flex; gap: 8px; pointer-events: auto; }
+    button { color: var(--ink); background: rgba(21,35,32,.42); border: 1px solid rgba(245,234,217,.26); border-radius: 50%; width: 39px; height: 39px; cursor: pointer; font-size: 14px; transition: background .2s, border-color .2s; }
+    button:hover, button:focus-visible { background: rgba(217,183,126,.2); border-color: var(--gold); outline: none; }
+    button:focus-visible { box-shadow: 0 0 0 3px rgba(217,183,126,.25); }
+    .loading { position: fixed; inset: 0; display: grid; place-items: center; background: #172321; color: #d9b77e; letter-spacing: .24em; font-size: 10px; text-transform: uppercase; transition: opacity .7s; pointer-events: none; z-index: 2; }
+    .loading.done { opacity: 0; }
+    @media (max-width: 700px) {
+      .veil { background: linear-gradient(0deg, rgba(13,25,24,.88) 0%, rgba(13,25,24,.65) 38%, transparent 78%); }
+      header { top: 22px; left: 22px; }
+      main { top: auto; bottom: 116px; left: 25px; transform: none; width: calc(100% - 50px); }
+      h1 { font-size: clamp(49px, 14vw, 70px); margin: 14px 0 12px; }
+      .intro { font-size: 12px; max-width: 300px; }
+      .caption { margin-top: 15px; }
+      footer { left: 24px; right: 24px; bottom: 22px; }
+      footer > div:first-child { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <div id="scene" aria-label="A miniature Japanese island garden with a flowering cherry tree, torii gate, stone lantern, and arched bridge"></div>
+  <div class="veil" aria-hidden="true"></div>
+  <header><span class="seal">花</span> Field notes · Kyoto, Japan</header>
+  <main>
+    <div class="eyebrow">The quiet season · 01</div>
+    <h1>Hana no<br><em>Shima.</em></h1>
+    <p class="intro">A small island keeps the first blush of spring. Beneath its old sakura, a lantern waits for dusk and petals find their way home.</p>
+    <div class="caption"><span>❀</span> Where the water remembers</div>
+  </main>
+  <footer><div>春 — Haru, the season of beginnings</div><div class="hint"><span class="mouse" aria-hidden="true"></span> Drag to wander</div><div class="controls"><button id="reset" aria-label="Reset view" title="Reset view">↺</button><button id="motion" aria-label="Pause falling petals" title="Pause falling petals">Ⅱ</button></div></footer>
+  <div class="loading" id="loading">A garden, gathering light</div>
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js" } }
+  </script>
+  <script type="module">
+    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js';
+    import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/controls/OrbitControls.js';
+    import { EffectComposer } from 'https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/postprocessing/UnrealBloomPass.js';
+    import { OutputPass } from 'https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/postprocessing/OutputPass.js';
+
+    const host = document.querySelector('#scene');
+    const scene = new THREE.Scene();
+    scene.background = null;
+    scene.fog = new THREE.FogExp2('#35423e', .021);
+    const camera = new THREE.PerspectiveCamera(34, innerWidth / innerHeight, .1, 100);
+    let frameOffset = innerWidth < 700 ? -.35 : -1.8;
+    camera.position.set(10 + frameOffset, 8.1, 13.7);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setSize(innerWidth, innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.26;
+    host.appendChild(renderer.domElement);
+    const composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), .38, .58, .68);
+    composer.addPass(bloom);
+    composer.addPass(new OutputPass());
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.set(frameOffset, 2.5, 0);
+    controls.enableDamping = true; controls.dampingFactor = .055;
+    controls.minDistance = 9; controls.maxDistance = 22;
+    controls.minPolarAngle = .65; controls.maxPolarAngle = 1.42;
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    controls.enablePan = false; controls.autoRotate = !reduceMotion; controls.autoRotateSpeed = .22;
+
+    scene.add(new THREE.HemisphereLight('#f5d8c6', '#45594b', 2.25));
+    const moon = new THREE.DirectionalLight('#ffe1bd', 3.4);
+    moon.position.set(-5, 10, 7); moon.castShadow = true;
+    moon.shadow.mapSize.set(2048, 2048); moon.shadow.camera.left = -11; moon.shadow.camera.right = 11; moon.shadow.camera.top = 12; moon.shadow.camera.bottom = -10;
+    moon.shadow.bias = -.0003; scene.add(moon);
+    const rim = new THREE.DirectionalLight('#849b91', 1.8); rim.position.set(6, 6, -8); scene.add(rim);
+
+    const mat = (color, roughness = .82, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness, ...extra });
+    const bark = mat('#49362c'), barkLight = mat('#624637'), earth = mat('#475c4b'), moss = mat('#70816a');
+    const stone = mat('#888477'), stoneDark = mat('#555d55'), wood = mat('#70483a'), vermilion = mat('#a64f3e');
+    const waterMat = mat('#547b76', .26, { metalness: .12 });
+    const ground = new THREE.Mesh(new THREE.CircleGeometry(200, 96), mat('#263733'));
+    ground.rotation.x = -Math.PI / 2; ground.position.y = -1.34; ground.receiveShadow = true; scene.add(ground);
+
+    function mesh(geometry, material, parent = scene, pos = [0,0,0], cast = true) {
+      const o = new THREE.Mesh(geometry, material); o.position.set(...pos); o.castShadow = cast; o.receiveShadow = true; parent.add(o); return o;
+    }
+    function cylinder(a,b,r1,r2,material,parent=scene,radial=8) {
+      const va = new THREE.Vector3(...a), vb = new THREE.Vector3(...b), d = vb.clone().sub(va);
+      const o = mesh(new THREE.CylinderGeometry(r2,r1,d.length(),radial),material,parent,va.clone().add(vb).multiplyScalar(.5).toArray());
+      o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize()); return o;
+    }
+    function box(parent, pos, scale, material, radius=false) {
+      const g = radius ? new THREE.CylinderGeometry(scale[0], scale[0], scale[1], 8) : new THREE.BoxGeometry(...scale);
+      return mesh(g, material, parent, pos);
+    }
+    // A layered, hand-cut island, suspended over the still water.
+    const island = new THREE.Group(); scene.add(island);
+    const layers = [[2.7,.34,-.32,'#263d37'],[2.94,.34,-.59,'#344a40'],[2.7,.32,-.83,'#39443a'],[2.34,.28,-1.04,'#41473d']];
+    for (const [r,h,y,c] of layers) { const o = mesh(new THREE.CylinderGeometry(r*.95,r,h,12,1),mat(c),island,[0,y,0]); o.rotation.y=.18; }
+    const lawn = mesh(new THREE.CylinderGeometry(2.7,2.82,.17,12),earth,island,[0,-.12,0]); lawn.position.y=-.12;
+    // Water around the island and a quiet curved inlet.
+    const water = mesh(new THREE.CylinderGeometry(3.68,3.85,.12,64),waterMat,scene,[0,-.86,0],false);
+    const stream = mesh(new THREE.BoxGeometry(1.25,.035,3.15),waterMat,scene,[1.9,-.78,1.3],false); stream.rotation.y=-.54;
+    // Tree: substantial tapered limbs, branching into airy blossom clouds.
+    const tree = new THREE.Group(); island.add(tree);
+    cylinder([-.06,-.05,0],[.02,3.18,0],.32,.11,bark,tree,10);
+    const branches = [
+      [[0,.55,0],[-.78,1.55,.02],[-1.48,2.12,.08]],[[0,1.05,0],[.86,1.83,0],[1.46,2.25,-.02]],
+      [[-.12,1.36,0],[-.32,2.28,.12],[-.2,3.05,.1]],[[.04,1.6,-.03],[.95,2.44,-.16],[1.42,3.0,-.18]],
+      [[-.12,1.82,.04],[-1.03,2.62,.16],[-1.65,2.92,.2]],[[.04,2.08,0],[.32,2.86,-.08],[.65,3.48,-.04]],
+      [[-.18,2.3,.04],[-.9,3.02,.12],[-1.1,3.55,.16]],[[.04,2.52,0],[1.0,2.98,.02],[1.85,3.08,.06]],
+      [[.06,.8,-.02],[.52,1.5,-.54],[.92,1.94,-.74]], [[-.02,1.3,.02],[-.56,2.0,-.52],[-1.0,2.4,-.75]]
+    ];
+    for (const [a,b,c] of branches) { cylinder(a,b,.14,.075,barkLight,tree,7); cylinder(b,c,.075,.025,barkLight,tree,7); }
+    // Blossoms built as tiny five-petal rosettes; irregular silhouette keeps the tree organic.
+    const petalShape = new THREE.Shape();
+    petalShape.moveTo(0, -.34); petalShape.bezierCurveTo(-.04, -.04, -.42, .02, -.34, .31);
+    petalShape.bezierCurveTo(-.27, .56, .18, .47, .34, .28); petalShape.bezierCurveTo(.47, .07, .08, -.02, 0, -.34);
+    const petalGeo = new THREE.ShapeGeometry(petalShape, 8);
+    const petalMaterials = ['#df8d9a','#d97e90','#edaaad','#cb7188'].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.72,side:THREE.DoubleSide,emissive:c,emissiveIntensity:.07}));
+    const petalMeshes = petalMaterials.map(m=>{const im=new THREE.InstancedMesh(petalGeo,m,3200); im.castShadow=false; im.receiveShadow=false; tree.add(im); return im;});
+    const dummy = new THREE.Object3D();
+    const crowns = [
+      [-1.72,2.36,.08,.78],[-1.12,2.93,.15,.78],[-.35,3.37,.12,.77],[.48,3.52,-.04,.82],
+      [1.27,3.19,-.03,.87],[1.98,3.18,.09,.73],[.92,2.58,-.2,.76],[-.9,2.42,-.48,.66],[.12,2.72,.38,.78]
+    ];
+    const flowerData = petalMeshes.map(()=>[]);
+    let seed=1837; const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+    const flowerCenters=[];
+    for (let i=0;i<1000;i++) {
+      const ci=Math.floor(rand()*crowns.length), [cx,cy,cz,r]=crowns[ci];
+      const u=rand()*Math.PI*2, v=Math.acos(2*rand()-1), rad=r*Math.cbrt(rand());
+      const p=[cx+rad*Math.sin(v)*Math.cos(u),cy+rad*Math.cos(v)*.82,cz+rad*Math.sin(v)*Math.sin(u)];
+      const scale=.19+rand()*.08, mi=Math.floor(rand()*petalMeshes.length);
+      flowerCenters.push({x:p[0],y:p[1],z:p[2],scale});
+      for(let k=0;k<5;k++) {
+        const a=k*Math.PI*2/5+rand()*.13, x=p[0]+Math.cos(a)*scale*.34,y=p[1]+Math.sin(a)*scale*.34,z=p[2]+(rand()-.5)*scale*.24;
+        flowerData[mi].push({x,y,z,rot:a,tilt:(rand()-.5)*.45,scale:scale*(.72+rand()*.3)});
+      }
+    }
+    petalMeshes.forEach((im,mi)=>flowerData[mi].forEach((p,i)=>{dummy.position.set(p.x,p.y,p.z);dummy.rotation.set(p.tilt,0,p.rot);dummy.scale.set(p.scale,p.scale,p.scale);dummy.updateMatrix();im.setMatrixAt(i,dummy.matrix);}));
+    petalMeshes.forEach(m=>m.instanceMatrix.needsUpdate=true);
+    const heartGeo=new THREE.SphereGeometry(.026,8,6);
+    const heartMesh=new THREE.InstancedMesh(heartGeo,mat('#f2d08e',.58,{emissive:'#b87945',emissiveIntensity:.5}),flowerCenters.length);
+    flowerCenters.forEach((p,i)=>{dummy.position.set(p.x,p.y,p.z+.018);dummy.scale.setScalar(.7+rand()*.6);dummy.updateMatrix();heartMesh.setMatrixAt(i,dummy.matrix);});
+    tree.add(heartMesh);
+    // Roots and a mossy ring at the base.
+    for(let i=0;i<7;i++){const a=i*Math.PI*2/7;cylinder([Math.cos(a)*.1,.15,Math.sin(a)*.1],[Math.cos(a)*.82,-.04,Math.sin(a)*.72],.12,.025,barkLight,tree,6);}
+    // Vermilion torii at the island's rear.
+    const torii=new THREE.Group(); island.add(torii); torii.position.set(-1.45,.03,-1.65);
+    for(const x of [-.72,.72]) { cylinder([x,0,0],[x-.06,1.48,0],.105,.085,vermilion,torii,8); box(torii,[x,1.04,.015],[.34,.12,.24],wood); }
+    box(torii,[0,1.43,0],[2.16,.16,.34],vermilion);
+    box(torii,[0,1.62,0],[2.45,.17,.43],wood).rotation.z=.035;
+    // Stone lantern, softly lit from within.
+    const lantern=new THREE.Group(); island.add(lantern); lantern.position.set(1.65,.02,-.72);
+    box(lantern,[0,.14,0],[.63,.16,.55],stoneDark,true); box(lantern,[0,.48,0],[.29,.55,.29],stone,true);
+    box(lantern,[0,.81,0],[.62,.13,.58],stoneDark,true); box(lantern,[0,1.02,0],[.42,.31,.4],stone,true);
+    box(lantern,[0,1.22,0],[.78,.13,.72],stoneDark,true); box(lantern,[0,1.38,0],[.25,.2,.25],stone,true);
+    const glow=new THREE.PointLight('#f5c885',2.2,3.2,2); glow.position.set(1.65,.95,-.55); scene.add(glow);
+    const lightCore=mesh(new THREE.BoxGeometry(.23,.18,.23),new THREE.MeshBasicMaterial({color:'#ffcc83'}),lantern,[0,.79,.16],false);
+    // Little arched red bridge over the inlet.
+    const bridge=new THREE.Group(); scene.add(bridge); bridge.position.set(1.82,-.68,1.03); bridge.rotation.y=-.54;
+    const curve=new THREE.QuadraticBezierCurve3(new THREE.Vector3(-.75,0,0),new THREE.Vector3(0,.55,0),new THREE.Vector3(.75,0,0));
+    const deck=mesh(new THREE.TubeGeometry(curve,24,.13,8,false),vermilion,bridge);
+    for(const side of [-.28,.28]) for(let i=0;i<=8;i++){const t=i/8,p=curve.getPoint(t);cylinder([p.x,p.y,p.z+side],[p.x,p.y+.28,p.z+side],.035,.03,wood,bridge,6);}
+    // Stepping stones and sculptural shrubs.
+    for(let i=0;i<8;i++){const x=-1.85+(i%4)*.35,z=1.05+Math.floor(i/4)*.36; const o=mesh(new THREE.DodecahedronGeometry(.17,0),stone, island,[x,-.015,z]);o.scale.set(1.2,.34,.8);o.rotation.y=rand()*2;}
+    for(let i=0;i<16;i++){const a=rand()*Math.PI*2,r=2.12+rand()*.32,x=Math.cos(a)*r,z=Math.sin(a)*r;const shrub=mesh(new THREE.IcosahedronGeometry(.23+rand()*.17,1),i%3?moss:earth,island,[x,.04,z]);shrub.scale.y=.55;}
+    // Wind-borne petals catch the light independently of the blossoms.
+    const fallingGeo=petalGeo;
+    const fallingMat=new THREE.MeshBasicMaterial({color:'#efb7b5',side:THREE.DoubleSide,transparent:true,opacity:.88});
+    const falling=new THREE.InstancedMesh(fallingGeo,fallingMat,48);scene.add(falling);
+    const petals=Array.from({length:48},()=>({x:(rand()-.5)*8,y:rand()*7,z:(rand()-.5)*6,s:.55+rand()*.8,phase:rand()*6.28,spin:rand()*2}));
+    function resize(){const nextOffset=innerWidth<700?-.35:-1.8;camera.position.x+=nextOffset-frameOffset;controls.target.x+=nextOffset-frameOffset;frameOffset=nextOffset;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));composer.setSize(innerWidth,innerHeight);}
+    addEventListener('resize',resize);
+    let paused=reduceMotion, elapsed=0, last=0;
+    const motionButton=document.querySelector('#motion');
+    function setPaused(v){paused=v;motionButton.textContent=v?'▶':'Ⅱ';motionButton.setAttribute('aria-label',v?'Resume falling petals':'Pause falling petals');motionButton.title=v?'Resume falling petals':'Pause falling petals';}
+    setPaused(paused);
+    motionButton.addEventListener('click',()=>setPaused(!paused));
+    document.querySelector('#reset').addEventListener('click',()=>{camera.position.set(10+frameOffset,8.1,13.7);controls.target.set(frameOffset,2.5,0);controls.update();controls.autoRotate=!reduceMotion;});
+    const animate=(now)=>{requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;if(!paused)elapsed+=dt;
+      petals.forEach((p,i)=>{const y=4.6-((elapsed*p.s+p.phase)%6.5);dummy.position.set(p.x+Math.sin(elapsed*.45+p.phase)*.38,y,p.z+Math.cos(elapsed*.32+p.phase)*.25);dummy.rotation.set(.35,0,elapsed*p.spin+p.phase);dummy.scale.set(.18,.18,.18);dummy.updateMatrix();falling.setMatrixAt(i,dummy.matrix);});falling.instanceMatrix.needsUpdate=true;
+      controls.update();composer.render();
+    };
+    requestAnimationFrame(animate);
+    setTimeout(()=>document.querySelector('#loading').classList.add('done'),550);
+  </script>
+</body>
+</html>
