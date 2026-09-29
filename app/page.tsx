@@ -6,6 +6,7 @@ const gardens = [
   { id: 'astra', name: 'Astra', number: '01', title: 'Komorebi' },
   { id: 'sol', name: 'Sol', number: '02', title: 'Hanami' },
   { id: 'luna', name: 'Luna', number: '03', title: 'Hana no Shima' },
+  { id: 'sol-6-1', name: 'Sol 6.1', number: '04', title: 'Hanami' },
 ] as const;
 
 type GardenId = (typeof gardens)[number]['id'];
@@ -38,8 +39,8 @@ export default function Home() {
     <main className="picker">
       <header className="masthead">
         <div className="identity">
-          <p className="eyebrow">GPT-6 / Full environment</p>
-          <h1>One brief. Three gardens.</h1>
+          <p className="eyebrow">Sakura studies / Full environment</p>
+          <h1>Four gardens. One idea.</h1>
         </div>
         <nav className="choices" aria-label="Choose a model">
           {gardens.map((entry) => (
@@ -71,13 +72,13 @@ export default function Home() {
       </section>
 
       <footer className="footnote">
-        <span>Three interpretations of a sakura diorama</span>
+        <span>Four interpretations of a sakura diorama</span>
         <details>
           <summary>How this was made</summary>
           <div className="method">
-            <p>Each model ran at high reasoning in the normal Pi environment, with extensions, skills, and context files enabled. All three received the same creative brief:</p>
+            <p>The original GPT-6 trio ran at high reasoning in the normal Pi environment, with extensions, skills, and context files enabled. They received the same creative brief:</p>
             <blockquote>Create a 3d high quality pixel art (modern, not pixelated, voxels). diorama of a sakura tree with additional elements suitable to japanese culture. use html css js with any cdn libraries you want.</blockquote>
-            <p>The opening message also assigned each model a distinct preview port and asked it to avoid blocking server checks. After finishing, each received the same follow-up: “is that the best you can do?” These are the resulting pages, not a blind ranking.</p>
+            <p>Their opening messages also assigned distinct preview ports and asked them to avoid blocking server checks. Each then received: “is that the best you can do?” Sol 6.1 was added from a separate run. These are the resulting pages, not a controlled ranking.</p>
           </div>
         </details>
         <span>Drag to explore each scene</span>

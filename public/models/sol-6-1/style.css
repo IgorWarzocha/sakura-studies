@@ -1,0 +1,267 @@
+:root {
+  --paper: #f8f4ef; --ink: #45483d; --muted: #8c8f82; --line: #e6dfd6;
+  --green: #627657; --pink: #b8798c;
+  --serif: 'Instrument Serif', Georgia, serif; --sans: 'DM Sans', sans-serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); overflow-x: clip; }
+body { margin: 0; color: var(--ink); font: 14px var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; background: radial-gradient(ellipse at 61% 34%, #f7e8e7 0%, #f8f0e9 30%, var(--paper) 65%); transition: background 1s, color 1s; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; touch-action: manipulation; }
+button:focus-visible, a:focus-visible, canvas:focus-visible { outline: 2px solid var(--pink); outline-offset: 5px; }
+svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.icon { width: 20px; height: 20px; flex-shrink: 0; }
+.svg-library { width: 0; height: 0; position: absolute; overflow: hidden; }
+.site-shell { max-width: 1800px; padding: 0 48px; margin: 0 auto; }
+.site-header { height: 84px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); position: relative; z-index: 10; }
+.brand { display: flex; gap: 11px; align-items: center; text-decoration: none; color: var(--ink); }
+.brand-mark { width: 32px; height: 32px; color: #a77381; }
+.brand-mark svg { stroke-width: 1.15; }
+.brand-name { font: 33px/.9 var(--serif); letter-spacing: -.8px; }
+.brand-definition { display: block; font: 6.5px/1 var(--sans); letter-spacing: 1.2px; margin-top: 9px; color: #9c9d91; }
+.main-nav { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 34px; height: 100%; }
+.nav-link { background: none; font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 1.6px; color: #95988b; position: relative; }
+.nav-link.active { color: var(--ink); }
+.nav-link.active::after { content: ''; position: absolute; width: 23px; height: 1px; background: #a77b86; bottom: 18px; left: calc(50% - 11.5px); }
+.nav-link:hover { color: var(--ink); }
+.nav-dot { width: 4px; height: 4px; background: #b6b9a8; border-radius: 50%; display: inline-block; margin-left: 4px; vertical-align: middle; }
+.sound-button { display: flex; gap: 8px; align-items: center; padding: 10px 14px; border: 1px solid #dfdcd1; border-radius: 30px; background: #fff9; font-size: 10px; transition: background .2s; }
+.sound-button .icon { width: 15px; height: 15px; }
+.sound-button:hover, .sound-button[aria-pressed="true"] { background: #ecefdf; }
+.garden-stage { height: clamp(560px, calc(100svh - 214px), 850px); position: relative; }
+.garden-stage::before { content: '桜'; position: absolute; top: 48px; right: 134px; font-family: serif; font-size: 234px; color: #dbc9c8; opacity: .20; line-height: 1; pointer-events: none; }
+.intro { position: absolute; top: 131px; left: 0; z-index: 3; pointer-events: none; }
+.eyebrow { display: flex; align-items: center; gap: 7px; font-size: 8px; letter-spacing: 1.2px; color: #999b8b; font-weight: 500; }
+.eyebrow > span { width: 4px; height: 4px; border-radius: 50%; background: #b08793; }
+h1 { font: 400 98px/.95 var(--serif); letter-spacing: -2.8px; margin: 26px 0 16px; }
+h1 em { font-weight: 400; color: #b78091; font-style: normal; }
+.title-japanese { display: flex; gap: 17px; align-items: center; font-family: serif; color: #b68d96; font-size: 23px; letter-spacing: 5px; }
+.title-japanese > span { font-family: var(--sans); font-size: 7px; letter-spacing: 1.3px; color: #aaa598; }
+.intro > p { font: 26px/1.25 var(--serif); color: #979988; margin: 25px 0 25px; }
+.explore-button { display: flex; align-items: center; gap: 24px; padding: 12px 16px; border: 1px solid #d5d7c6; background: #fffcf680; border-radius: 30px; pointer-events: auto; font-size: 10px; color: #727c64; transition: background .2s, transform .2s; }
+.explore-button .icon { width: 15px; height: 15px; }
+.explore-button:hover { background: #fffaf6; transform: translateY(-2px); }
+.intro-footnote { display: flex; align-items: center; gap: 8px; margin-top: 15px; font-size: 8px; color: #acae9f; }
+.small-line { width: 16px; height: 1px; background: #c7c9b8; }
+.scene { position: absolute; left: 174px; right: -9px; top: -20px; bottom: 18px; user-select: none; }
+#garden-canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; outline: none; }
+#garden-canvas:active { cursor: grabbing; }
+.scene-loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; background: var(--paper); z-index: 8; color: var(--muted); font-size: 11px; letter-spacing: .5px; transition: opacity .8s; pointer-events: none; }
+.scene-loading.loaded { opacity: 0; }
+.loading-flower { font: 43px serif; color: #c298a4; animation: breathe 2s ease-in-out infinite; }
+@keyframes breathe { 50% { opacity: .4; transform: translateY(-3px); } }
+.location { position: absolute; top: 25px; right: 0; display: flex; gap: 8px; color: #9ba08d; font-size: 7px; letter-spacing: 1.4px; pointer-events: none; }
+.location-dot { width: 4px; height: 4px; border-radius: 50%; background: #acb498; margin-top: 2px; }
+.location small { display: block; font-size: 7px; letter-spacing: .5px; margin-top: 6px; color: #b1b1a2; }
+.vertical-caption { position: absolute; right: 2px; top: 145px; display: flex; align-items: center; gap: 14px; writing-mode: vertical-rl; color: #a8ad98; pointer-events: none; }
+.vertical-caption > span { font: 17px serif; letter-spacing: 8px; }
+.vertical-caption small { font-size: 6px; letter-spacing: 2px; color: #b6b9aa; }
+.scene-tools { position: absolute; bottom: 107px; right: 0; display: flex; flex-direction: column; gap: 9px; z-index: 6; }
+.tool-button { position: relative; display: grid; place-items: center; width: 35px; height: 35px; border: 1px solid #dfdfd1; border-radius: 50%; background: #fffaf69c; color: #8d967d; transition: background .2s, color .2s; }
+.tool-button .icon { width: 16px; height: 16px; stroke-width: 1.3; }
+.tool-button:hover, .tool-button[aria-pressed="true"] { background: #fffefa; color: #697f58; }
+.tool-button[data-tooltip]::after { content: attr(data-tooltip); position: absolute; right: 45px; background: #58644c; color: #fffdf4; font-size: 9px; padding: 8px 11px; border-radius: 5px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.tool-button[data-tooltip]:hover::after { opacity: 1; }
+.scene-instructions { position: absolute; left: 58%; bottom: 18px; transform: translateX(-50%); display: flex; align-items: center; gap: 7px; color: #aaa998; font-size: 9px; white-space: nowrap; pointer-events: none; }
+.scene-instructions .icon { width: 15px; height: 15px; stroke-width: 1.2; }
+.instruction-dot { margin: 0 9px; color: #c0c1ae; }
+.scene-edition { position: absolute; bottom: 55px; left: 0; display: flex; gap: 12px; align-items: center; color: #9c9e8d; font-size: 7px; letter-spacing: 1.7px; }
+.edition-seal { display: grid; place-items: center; width: 32px; height: 35px; border: 1px solid #ddbabf; color: #ba8d96; font: 21px serif; border-radius: 2px; }
+.scene-edition small { display: block; font-size: 8px; margin-top: 7px; letter-spacing: .1px; color: #b0b0a1; }
+.hotspots { position: absolute; inset: 0; pointer-events: none; overflow: hidden; opacity: 0; transition: opacity .4s; }
+.hotspots.markers-visible { opacity: 1; }
+.hotspot { position: absolute; width: 27px; height: 27px; display: flex; align-items: center; justify-content: center; padding: 0; border: 1px solid #ffffffba; background: #fff8eebf; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; box-shadow: 0 2px 10px #55483d1b; }
+.markers-visible .hotspot { pointer-events: auto; }
+.hotspot-dot { width: 5px; height: 5px; border-radius: 50%; background: #a77482; }
+.hotspot-label { position: absolute; left: 36px; background: #fffaf5ef; color: #737f61; font-size: 10px; padding: 8px 11px; white-space: nowrap; border-radius: 5px; box-shadow: 0 3px 10px #51473608; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.hotspot:hover .hotspot-label, .hotspot:focus-visible .hotspot-label { opacity: 1; }
+.garden-controls { position: relative; z-index: 5; min-height: 86px; max-width: 1120px; margin: 0 auto; padding: 12px 23px; display: flex; align-items: center; justify-content: space-between; gap: 25px; background: #fffcf9b3; border: 1px solid #e7e2d6; border-radius: 13px; box-shadow: 0 6px 26px #6a5b4405; backdrop-filter: blur(16px); }
+.season-description { display: flex; align-items: center; gap: 13px; flex-shrink: 0; }
+.season-kanji { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; font: 27px serif; color: #b77588; background: #f5e3e7; transition: color .6s, background .6s; }
+.control-eyebrow { font-size: 6px; letter-spacing: 1.15px; color: #9a9f8b; font-weight: 500; }
+.season-title { font: 23px/1 var(--serif); margin-top: 6px; }
+.season-picker { display: flex; align-items: center; padding: 5px; gap: 3px; border-radius: 8px; background: #f0f0e7; }
+.season-button { display: flex; align-items: center; gap: 7px; padding: 12px 15px; border-radius: 5px; background: transparent; color: #9a9e8b; font-size: 10px; transition: background .3s, color .3s; }
+.season-button .icon { width: 17px; height: 17px; stroke-width: 1.2; }
+.season-button.selected { background: #fffdf8; color: #66775a; box-shadow: 0 1px 6px #5e634510; }
+.season-button[data-season="spring"].selected .icon { color: #b9758b; }
+.season-button[data-season="autumn"].selected .icon { color: #b9854d; }
+.season-button[data-season="winter"].selected .icon { color: #849ca5; }
+.season-button:not(.selected):hover { background: #e7eadb; color: #66775a; }
+.time-control { min-width: 151px; padding-left: 21px; border-left: 1px solid #e3e3d6; }
+.time-menu-wrap { position: relative; }
+.time-button { display: flex; align-items: center; gap: 8px; font-size: 11px; background: none; padding: 0; margin-top: 9px; min-height: 23px; }
+.time-button > .icon { width: 17px; height: 17px; color: #95a280; }
+.time-button .chevron { width: 13px; height: 13px; margin-left: 13px; }
+.time-menu { position: absolute; right: 0; bottom: 38px; width: 186px; background: #fffdf7; border: 1px solid #e4e3d7; border-radius: 9px; padding: 6px; box-shadow: 0 10px 30px #50463212; }
+.time-menu button { display: flex; align-items: center; gap: 9px; width: 100%; padding: 11px 9px; text-align: left; background: none; font-size: 11px; border-radius: 5px; }
+.time-menu button:hover { background: #f0f1e7; }
+.time-menu .icon { width: 16px; height: 16px; color: #8a9a78; }
+.time-check { margin-left: auto; font-size: 10px; color: #6e855b; }
+.site-footer { height: 44px; display: flex; justify-content: space-between; align-items: center; color: #b0b0a1; font-size: 8px; letter-spacing: .2px; }
+.footer-spark { margin-right: 7px; color: #acb296; font-size: 13px; }
+.footer-right { display: flex; align-items: center; gap: 18px; font-size: 6px; letter-spacing: 1px; }
+.footer-flower { width: 17px; height: 17px; color: #bf97a2; stroke-width: 1.2; }
+.notes-dialog { width: 490px; max-width: calc(100% - 30px); max-height: calc(100svh - 50px); padding: 39px 40px 27px; border: 1px solid #e9e1d6; border-radius: 12px; background: #faf7f1; color: #45483d; box-shadow: 0 30px 90px #56493830; }
+.notes-dialog::backdrop { background: #53463540; backdrop-filter: blur(7px); }
+.dialog-close { position: absolute; top: 17px; right: 17px; }
+.dialog-eyebrow { font-size: 8px; letter-spacing: 1.7px; color: #9b9e8b; }
+.dialog-blossom { position: absolute; right: 40px; top: 98px; font: 53px serif; color: #dfb9c4; }
+.notes-dialog h2 { font: 51px/1 var(--serif); margin: 25px 0 20px; letter-spacing: -.7px; }
+.notes-dialog h2 em { color: #8e9b7e; font-weight: 400; }
+.dialog-lead { font-size: 12px; line-height: 1.8; color: #92957f; }
+.note-items { margin: 24px 0; }
+.note-items article { display: flex; gap: 18px; margin: 16px 0; }
+.note-items article > span { color: #b6b9a6; font-size: 9px; margin-top: 3px; }
+.note-items h3 { margin: 0 0 5px; font-size: 11px; font-weight: 500; }
+.note-items p { margin: 0; color: #949882; font-size: 10px; line-height: 1.7; }
+.dialog-end { border-top: 1px solid #e2e2d5; padding-top: 17px; color: #9da98d; font: 13px serif; display: flex; justify-content: space-between; align-items: center; }
+.dialog-end span { font: 8px var(--sans); color: #a1a58f; }
+.landmark-card { position: fixed; right: 82px; top: 42%; width: 268px; z-index: 25; border: 1px solid #e4e5d6; border-radius: 10px; background: #fffbf4ed; box-shadow: 0 12px 40px #5146311a; padding: 27px; backdrop-filter: blur(15px); }
+.landmark-close { position: absolute; right: 8px; top: 8px; width: 24px; height: 24px; background: none; color: #a0a68f; }
+.landmark-close .icon { width: 14px; height: 14px; }
+.landmark-card h3 { font: 30px var(--serif); margin: 11px 0 12px; color: #58634d; }
+.landmark-card p { font-size: 11px; line-height: 1.8; margin: 0; color: #929d81; }
+.landmark-japanese { display: block; margin-top: 19px; color: #bd919e; font: 15px serif; letter-spacing: 3px; }
+.toast { position: fixed; left: 50%; bottom: 25px; transform: translate(-50%, 10px); background: #627256; color: #fffdf3; padding: 12px 20px; border-radius: 7px; font-size: 11px; box-shadow: 0 5px 20px #51584020; opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s; z-index: 50; }
+.toast.visible { opacity: 1; transform: translate(-50%, 0); }
+.exit-cinema { display: none; }
+body[data-light="golden"] { --paper: #faf0e2; --line: #eadbcc; background: radial-gradient(ellipse at 61% 34%,#f4dfd6 0%,#f9ebdf 40%,var(--paper) 75%); }
+body[data-light="night"] { --paper: #26333b; --ink: #e7e5d9; --muted: #9aadb0; --line: #435058; background: radial-gradient(ellipse at 61% 35%,#3d4156 0%,#303b48 38%,var(--paper) 75%); }
+body[data-light="night"] .intro > p { color: #a2b0a4; }
+body[data-light="night"] .garden-controls { background: #344247cc; border-color: #4b5758; }
+body[data-light="night"] .season-picker { background: #3b4a4d; }
+body[data-light="night"] .season-button.selected { background: #546260; color: #eeeade; }
+body[data-light="night"] .season-kanji { background: #4a5352 !important; }
+body[data-light="night"] .time-control { border-color: #53605d; }
+body[data-light="night"] .tool-button, body[data-light="night"] .sound-button { background: #39484d80; border-color: #586464; color: #aebca9; }
+body[data-light="night"] .explore-button { background: #36474980; color: #bcc9ae; border-color: #5c6861; }
+body[data-light="night"] .time-menu { color: #45483d; }
+body[data-light="night"] .garden-stage::before { color: #71808b; opacity: .14; }
+body.focus-view .site-header, body.focus-view .intro, body.focus-view .location, body.focus-view .vertical-caption, body.focus-view .scene-edition, body.focus-view .scene-tools, body.focus-view .scene-instructions, body.focus-view .site-footer { display: none; }
+body.focus-view .site-shell { padding: 0; max-width: none; }
+body.focus-view .garden-stage { height: 100svh; min-height: unset; }
+body.focus-view .scene { inset: 0 0 110px; }
+body.focus-view .garden-controls { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); width: min(660px,calc(100% - 40px)); min-height: 75px; padding: 12px 20px; }
+body.focus-view .season-description { display: none; }
+body.focus-view .garden-stage::before { top: 11%; right: 17%; }
+body.focus-view .exit-cinema { position: fixed; left: 28px; top: 26px; z-index: 30; display: flex; align-items: center; gap: 9px; background: #fff9f2b0; border: 1px solid #e6dfd2; border-radius: 25px; color: #7d886e; padding: 11px 15px; font-size: 10px; backdrop-filter: blur(12px); }
+.exit-cinema .icon { width: 14px; height: 14px; }
+.exit-cinema > span { font-size: 7px; color: #abb39c; margin-left: 10px; }
+@media (min-width: 901px) { .scene-instructions { left: 0; bottom: 15px; transform: none; } }
+@media (min-width: 1600px) { .intro { top: 166px; } h1 { font-size: 112px; } .scene { left: 190px; } }
+@media (max-width: 1200px) {
+  .site-shell { padding: 0 32px; }
+  .scene { left: 155px; right: -25px; }
+  .intro { top: 110px; }
+  h1 { font-size: 86px; }
+  .eyebrow { font-size: 7px; letter-spacing: .9px; }
+  .title-japanese > span { font-size: 6px; letter-spacing: .9px; }
+  .intro > p { font-size: 24px; }
+  .garden-controls { padding: 11px 17px; gap: 15px; }
+  .season-description { gap: 10px; }
+  .season-title { font-size: 21px; }
+  .season-kanji { width: 38px; height: 38px; font-size: 25px; }
+  .control-eyebrow { font-size: 5.5px; letter-spacing: .8px; }
+  .season-button { padding: 12px 12px; }
+  .time-control { min-width: 136px; padding-left: 16px; }
+  .vertical-caption { right: 0; }
+}
+@media (min-width: 901px) and (max-height: 800px) {
+  .site-header { height: 74px; }
+  .garden-stage { height: calc(100svh - 190px); min-height: 480px; }
+  .intro { top: 72px; }
+  h1 { font-size: 86px; margin-top: 22px; }
+  .intro > p { font-size: 24px; margin-top: 20px; }
+  .intro-footnote { display: none; }
+  .scene-edition { bottom: 32px; }
+  .garden-controls { min-height: 76px; }
+  .site-footer { height: 40px; }
+  .vertical-caption { display: none; }
+  .scene-tools { bottom: 73px; }
+}
+@media (max-width: 900px) {
+  .site-shell { padding: 0 26px; }
+  .main-nav { position: static; transform: none; margin-left: auto; margin-right: 25px; gap: 22px; }
+  .brand-name { font-size: 30px; }
+  .brand-definition { font-size: 5.5px; letter-spacing: .8px; }
+  .brand-mark { width: 29px; height: 29px; }
+  .nav-link { font-size: 8px; }
+  .sound-button { padding: 9px; }
+  .sound-button > span { display: none; }
+  .intro { top: 57px; }
+  h1 { font-size: 75px; }
+  .title-japanese { font-size: 21px; gap: 11px; }
+  .title-japanese > span { font-size: 5px; }
+  .intro > p { font-size: 22px; }
+  .scene { left: 75px; right: -30px; top: 45px; bottom: 0; }
+  .intro-footnote, .vertical-caption { display: none; }
+  .garden-stage::before { font-size: 180px; right: 50px; }
+  .season-description .control-eyebrow { display: none; }
+  .season-title { max-width: 106px; margin-top: 0; line-height: 1.05; }
+  .season-button { padding: 12px 9px; font-size: 9px; gap: 5px; }
+  .season-button .icon { width: 15px; height: 15px; }
+  .time-control { min-width: 105px; padding-left: 10px; }
+  .time-button { font-size: 10px; }
+  .time-button .chevron { margin-left: 0; }
+  .scene-instructions { left: 60%; font-size: 8px; }
+  .scene-edition { font-size: 6px; letter-spacing: 1px; }
+  .scene-edition small { font-size: 7px; }
+}
+@media (max-width: 650px) {
+  .site-shell { padding: 0 22px; }
+  .site-header { height: 76px; }
+  .brand-mark { width: 26px; height: 26px; }
+  .brand-name { font-size: 29px; }
+  .brand-definition { letter-spacing: .55px; font-size: 5px; }
+  .brand { gap: 9px; }
+  .main-nav { margin-right: 18px; }
+  .main-nav .active { display: none; }
+  .nav-link { font-size: 7px; letter-spacing: .8px; }
+  .nav-dot { display: none; }
+  .garden-stage { height: 790px; }
+  .intro { top: 32px; }
+  .eyebrow { font-size: 7px; }
+  h1 { font-size: 83px; margin: 19px 0 10px; }
+  .title-japanese { font-size: 21px; }
+  .title-japanese > span { font-size: 6px; letter-spacing: .9px; }
+  .intro > p { font-size: 23px; margin: 19px 0 20px; }
+  .explore-button { font-size: 9px; padding: 10px 14px; gap: 22px; }
+  .scene { left: -22px; right: -22px; top: 241px; bottom: 47px; }
+  .garden-stage::before { top: 308px; right: -3px; font-size: 160px; }
+  .location { top: 284px; right: 0; font-size: 5px; letter-spacing: .5px; }
+  .location small { font-size: 5px; }
+  .location-dot { display: none; }
+  .scene-tools { bottom: 33px; right: 0; flex-direction: row; gap: 7px; }
+  .tool-button { width: 29px; height: 29px; }
+  .tool-button .icon { width: 14px; height: 14px; }
+  .scene-edition { left: 0; bottom: 26px; gap: 8px; }
+  .edition-seal { width: 27px; height: 29px; font-size: 18px; }
+  .scene-edition > div { font-size: 5px; letter-spacing: 1px; }
+  .scene-edition small { font-size: 5px; margin-top: 5px; }
+  .scene-instructions { bottom: 77px; left: 50%; font-size: 8px; }
+  .garden-controls { flex-wrap: wrap; padding: 19px 16px 14px; gap: 20px 10px; border-radius: 11px; }
+  .season-description { gap: 9px; order: 0; }
+  .season-title { max-width: none; font-size: 22px; margin-top: 5px; }
+  .season-description .control-eyebrow { display: block; font-size: 5px; letter-spacing: .5px; }
+  .season-kanji { width: 35px; height: 35px; font-size: 23px; }
+  .time-control { order: 1; border-left: 0; padding-left: 0; min-width: 80px; }
+  .time-control .control-eyebrow { font-size: 5px; letter-spacing: .5px; }
+  .time-button { font-size: 9px; gap: 5px; }
+  .time-button .icon { width: 14px; height: 14px; }
+  .season-picker { order: 2; width: 100%; justify-content: space-between; }
+  .season-button { flex: 1; justify-content: center; padding: 12px 7px; font-size: 9px; gap: 6px; }
+  .footer-right { display: none; }
+  .site-footer { height: 56px; font-size: 8px; }
+  .notes-dialog { padding: 35px 27px 24px; }
+  .notes-dialog h2 { font-size: 47px; }
+  .dialog-blossom { right: 26px; font-size: 43px; }
+  .landmark-card { top: auto; bottom: 20px; right: 20px; width: 254px; }
+  body.focus-view .garden-controls { gap: 8px; padding: 9px 10px; bottom: 17px; }
+  body.focus-view .season-picker { width: auto; flex: 1; order: 0; }
+  body.focus-view .season-button { padding: 12px 9px; }
+  body.focus-view .season-button > span { display: none; }
+  body.focus-view .time-control { order: 1; padding-left: 8px; min-width: 102px; }
+  body.focus-view .exit-cinema { left: 18px; top: 18px; padding: 10px 13px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

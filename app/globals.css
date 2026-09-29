@@ -30,17 +30,19 @@ h1 { margin: 0; font-size: clamp(19px, 2vw, 29px); font-weight: 500; letter-spac
 .method p { margin: 0 0 12px; }
 .method p:last-child { margin-bottom: 0; }
 .method blockquote { margin: 0 0 14px; padding-left: 12px; border-left: 2px solid #bd8880; color: #fff; }
-@media (max-width: 850px) {
+@media (max-width: 1100px) {
   .masthead { grid-template-columns: 1fr auto; gap: 15px; padding-block: 15px; }
   .identity { grid-column: 1 / -1; }
   .choices { grid-row: 2; }
   .open-link { grid-row: 2; }
   .preview { min-height: 65svh; }
 }
-@media (max-width: 540px) {
+@media (max-width: 640px) {
   .masthead { grid-template-columns: 1fr; }
   .choices { width: 100%; }
   .choice { min-width: 0; flex: 1; padding-inline: 10px; }
+  .choice-number, .choice-dot { display: none; }
+  .choice { min-height: 44px; }
   .choice-name { font-size: 14px; }
   .open-link { grid-row: 3; justify-self: start; }
   .footnote { justify-content: space-between; }

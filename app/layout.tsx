@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'GPT-6 Sakura Studies | Full Environment',
-  description: 'Three interactive sakura dioramas built by GPT-6 Astra, Sol, and Luna in the full Pi environment.',
+  title: 'Sakura Studies | GPT-6 and Sol 6.1',
+  description: 'Four interactive sakura dioramas by GPT-6 Astra, Sol, Luna, and Sol 6.1.',
 };
 
 export default function RootLayout({
