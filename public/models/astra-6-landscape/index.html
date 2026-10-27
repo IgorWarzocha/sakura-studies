@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e4ddc7">
+  <title>Komorebi · Sakura Valley</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f3eee0'/%3E%3Ctext x='5' y='25' font-size='25' fill='%23a35265'%3E桜%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+  <svg class="icons" aria-hidden="true"><defs>
+    <symbol id="i-flower" viewBox="0 0 24 24"><path d="M12 9C3-2 3 12 9 12C-2 16 9 23 12 15C16 26 24 14 15 12C26 7 15-1 12 9Z"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></symbol>
+    <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="m9 21 2-7 3 3 1 4M5 11l4-3 4 1 3 4h4M13 9l-2 5-4 2-2 5"/></symbol>
+    <symbol id="i-fly" viewBox="0 0 24 24"><path d="m3 10 18-7-7 18-3-8-8-3Zm8 3L21 3"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="m11 5-6 4H2v6h3l6 4V5Zm4 3c3 2 3 6 0 8m3-11c5 4 5 10 0 14"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 8.5c.3-3 6-3 5.5.5-.2 2-3 2-3 4m0 3v.1"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></symbol>
+  </defs></svg>
+  <main id="world" aria-label="Explorable 3D sakura valley"></main>
+  <div class="vignette" aria-hidden="true"></div>
+  <header>
+    <a class="brand" href="./"><svg><use href="#i-flower"/></svg>komorebi<span>木漏れ日</span></a>
+    <nav class="places" aria-label="Travel to a place">
+      <button data-place="bridge">River crossing</button><span>·</span><button data-place="grove">Sakura grove</button><span>·</span><button data-place="shrine">Hillside shrine</button>
+    </nav>
+    <button id="time" class="time-button" aria-pressed="false" aria-label="Switch to evening"><svg><use href="#i-sun"/></svg><span>Daybreak</span></button>
+  </header>
+  <div class="compass" aria-label="Compass"><span>W</span><i></i><span id="bearing">N</span><i></i><span>E</span><b>◇</b></div>
+  <section class="location" aria-label="Current location"><div class="location-jp" id="location-jp">桜の谷</div><h1 id="location-name">Sakura Valley</h1><div class="location-rule"></div><p id="mode-hint">Wander at your own pace.</p></section>
+  <div class="navigation-help" id="navigation-help"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move</span><i>·</i><span>drag to look</span><i>·</i><span><kbd>⇧</kbd> run</span></div>
+  <div class="toolbar" role="group" aria-label="Exploration controls">
+    <div class="modes"><button id="walk" class="selected" aria-pressed="true"><svg><use href="#i-walk"/></svg>Walk</button><button id="fly" aria-pressed="false"><svg><use href="#i-fly"/></svg>Fly</button></div>
+    <span class="divider"></span>
+    <button id="petals" class="tool active" title="Falling petals" aria-label="Falling petals" aria-pressed="true"><svg><use href="#i-flower"/></svg></button>
+    <button id="sound" class="tool" title="Garden ambience" aria-label="Garden ambience" aria-pressed="false"><svg><use href="#i-sound"/></svg></button>
+    <button id="capture" class="tool" title="Save a photograph" aria-label="Save a photograph"><svg><use href="#i-camera"/></svg></button>
+    <span class="divider"></span>
+    <button id="home" class="tool" title="Return to the overlook" aria-label="Return to the overlook"><svg><use href="#i-home"/></svg></button>
+    <button id="help" class="tool" title="How to explore" aria-label="How to explore"><svg><use href="#i-help"/></svg></button>
+  </div>
+  <aside class="map"><div class="map-heading"><span>THE VALLEY</span><span>N ↑</span></div><canvas id="minimap" width="220" height="200" aria-label="Valley map. Your position is marked by an arrow. Use the place buttons to travel."></canvas><div class="map-footer"><span class="position-dot"></span>You are here <span id="altitude">8 m</span></div></aside>
+  <nav id="touch-move" aria-label="Touch movement"><button data-move="KeyW" aria-label="Move forward">↑</button><button data-move="KeyA" aria-label="Move left">←</button><button data-move="KeyS" aria-label="Move backward">↓</button><button data-move="KeyD" aria-label="Move right">→</button></nav>
+  <div id="flight-touch" hidden><button id="rise" data-move="Space" aria-label="Fly upward">↑ Rise</button><button id="descend" data-move="KeyC" aria-label="Fly downward">↓ Descend</button></div>
+  <div id="toast" role="status"></div>
+  <div id="travel-shade" aria-hidden="true"></div>
+  <div id="loading"><svg><use href="#i-flower"/></svg><h2>Sakura Valley</h2><p id="load-message">Growing a world to wander.</p><span></span></div>
+  <dialog id="help-dialog"><button id="close-help" aria-label="Close help">×</button><svg class="help-flower"><use href="#i-flower"/></svg><h2>Take the long way.</h2><p>Follow the river, cross the red bridge, or climb the path to the hillside shrine. This is a landscape you can move through, not a model to orbit.</p><dl><dt>Move</dt><dd><kbd>W A S D</kbd> or ↑ ↓</dd><dt>Look around</dt><dd>Drag, or <kbd>Q</kbd> <kbd>E</kbd> to turn</dd><dt>Run</dt><dd>Hold <kbd>Shift</kbd></dd><dt>Fly up / down</dt><dd><kbd>Space</kbd> / <kbd>C</kbd></dd><dt>Free mouse look</dt><dd>Double-click the landscape. <kbd>Esc</kbd> releases.</dd></dl><p class="touch-instructions">On touchscreens, use the arrow pad to move and drag the landscape to look.</p><a href="original/" target="_blank" rel="noopener">Visit the original diorama ↗</a></dialog>
+  <script type="module">import('./src/main.js').catch(error=>{console.error(error);document.querySelector('#load-message').textContent='The valley could not load. Check your connection and enable WebGL, then refresh.';document.querySelector('#loading').classList.add('failed');});</script>
+</body>
+</html>

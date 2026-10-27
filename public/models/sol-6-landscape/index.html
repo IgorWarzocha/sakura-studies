@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#dce7df" />
+    <meta name="description" content="Walk through a sakura grove, across the river, and toward a quiet shrine." />
+    <title>The Sakura Path | Hanami</title>
+    <link rel="icon" href="./original/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./landscape.css" />
+  </head>
+  <body>
+    <main class="experience" id="experience">
+      <canvas id="landscape" tabindex="0" aria-label="3D sakura landscape. Drag to look around. Use W A S D to walk, or use the movement buttons."></canvas>
+      <div class="veil" aria-hidden="true"></div>
+
+      <header class="header">
+        <a class="brand" href="./index.html" aria-label="Hanami, return to the start">
+          <span class="flower-mark" aria-hidden="true">✿</span>
+          <span>hanami<span class="brand-period">.</span></span>
+        </a>
+        <span class="header-centre">A PLACE TO WANDER <span aria-hidden="true">✳</span> SPRING, ALWAYS</span>
+        <div class="header-actions">
+          <button id="dusk-button" class="header-button" type="button" aria-pressed="false"><span class="button-glyph" aria-hidden="true">☾</span> Dusk</button>
+          <button id="reset-button" class="header-button" type="button"><span class="button-glyph" aria-hidden="true">↺</span> Start again</button>
+        </div>
+      </header>
+
+      <section class="intro" aria-labelledby="title">
+        <p class="eyebrow"><span class="line"></span> FIELD NOTE 001 · JAPAN</p>
+        <h1 id="title">The sakura<br /><em>path.</em></h1>
+        <p class="intro-copy">Follow the petals through the grove. There is a bridge ahead, and a little shrine beyond it.</p>
+        <button id="begin-button" class="begin-button" type="button">Begin walking <span aria-hidden="true">↗</span></button>
+      </section>
+
+      <div class="place-label" aria-live="polite"><span class="place-number" id="place-number">01</span><span class="place-rule"></span><span id="place-name">The grove</span></div>
+
+      <nav class="waypoints" aria-label="Places along the path">
+        <button type="button" class="waypoint active" data-place="grove" aria-current="location"><span>01</span> Grove</button>
+        <button type="button" class="waypoint" data-place="bridge"><span>02</span> Bridge</button>
+        <button type="button" class="waypoint" data-place="shrine"><span>03</span> Shrine</button>
+      </nav>
+
+      <div class="instructions"><span class="desktop-help">W A S D <span class="help-rule"></span> WALK <span class="help-gap"></span> DRAG <span class="help-rule"></span> LOOK AROUND</span><span class="touch-help">DRAG TO LOOK · HOLD ARROWS TO WALK</span></div>
+
+      <div class="touch-controls" aria-label="Movement controls">
+        <button type="button" data-move="forward" aria-label="Walk forward">↑</button>
+        <div class="touch-row">
+          <button type="button" data-move="left" aria-label="Turn left">←</button>
+          <button type="button" data-move="backward" aria-label="Walk backward">↓</button>
+          <button type="button" data-move="right" aria-label="Turn right">→</button>
+        </div>
+      </div>
+      <div id="scene-error" class="scene-error" role="alert" hidden>This landscape needs WebGL. Try a browser with hardware acceleration enabled.</div>
+    </main>
+    <script type="module" src="./landscape.js"></script>
+  </body>
+</html>
