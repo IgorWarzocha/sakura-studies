@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kasumi — Sakura after rain</title>
+    <meta name="theme-color" content="#081214" />
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap');
+
+      :root {
+        --ink: #eef7f1;
+        --muted: #91a7a3;
+        --line: rgba(223, 244, 235, 0.15);
+        --panel: rgba(11, 27, 29, 0.72);
+        --mint: #b8f2cf;
+        --coral: #ffad9f;
+        --night: #081214;
+      }
+
+      * { box-sizing: border-box; }
+
+      html, body { height: 100%; }
+
+      body {
+        margin: 0;
+        overflow: hidden;
+        color: var(--ink);
+        background: var(--night);
+        font-family: Manrope, system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      button {
+        color: inherit;
+        font: inherit;
+      }
+
+      .page {
+        position: relative;
+        min-height: 100%;
+        isolation: isolate;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 53% 42%, rgba(54, 112, 104, 0.2), transparent 33%),
+          linear-gradient(135deg, #091719 0%, #0c1d1e 47%, #071113 100%);
+      }
+
+      .page::before {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        content: '';
+        opacity: 0.22;
+        pointer-events: none;
+        background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+        background-size: 72px 72px;
+        mask-image: linear-gradient(to bottom, black, transparent 78%);
+      }
+
+      .topbar {
+        position: absolute;
+        top: 0;
+        right: 0;
+        left: 0;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 28px 42px;
+        pointer-events: none;
+      }
+
+      .brand, .scene-id, .eyebrow, .meta, .mono, .legend, .control-label {
+        font-family: 'DM Mono', monospace;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+
+      .brand {
+        display: flex;
+        gap: 11px;
+        align-items: center;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.2em;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 22px;
+        height: 22px;
+        place-items: center;
+        border: 1px solid rgba(184, 242, 207, 0.8);
+        transform: rotate(45deg);
+      }
+
+      .brand-mark::after {
+        width: 6px;
+        height: 6px;
+        content: '';
+        border-radius: 50%;
+        background: var(--coral);
+      }
+
+      .scene-id {
+        color: var(--muted);
+        font-size: 10px;
+      }
+
+      .scene-id span { color: var(--coral); }
+
+      .intro {
+        position: absolute;
+        top: 24.5vh;
+        left: clamp(28px, 6.5vw, 104px);
+        z-index: 2;
+        width: min(350px, 31vw);
+        pointer-events: none;
+      }
+
+      .eyebrow {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        margin: 0 0 21px;
+        color: var(--mint);
+        font-size: 10px;
+      }
+
+      .eyebrow::before {
+        display: block;
+        width: 28px;
+        height: 1px;
+        content: '';
+        background: var(--mint);
+      }
+
+      h1 {
+        max-width: 390px;
+        margin: 0;
+        font-size: clamp(48px, 5.5vw, 81px);
+        font-weight: 600;
+        letter-spacing: -0.075em;
+        line-height: 0.91;
+      }
+
+      h1 em {
+        color: var(--coral);
+        font-style: normal;
+      }
+
+      .intro-copy {
+        max-width: 278px;
+        margin: 28px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.75;
+      }
+
+      .facts {
+        position: absolute;
+        top: 28.5vh;
+        right: clamp(28px, 6vw, 94px);
+        z-index: 2;
+        width: 190px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+      }
+
+      .facts-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 25px;
+        color: var(--muted);
+        font-size: 9px;
+      }
+
+      .live-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--mint);
+        box-shadow: 0 0 0 4px rgba(184, 242, 207, 0.09);
+      }
+
+      .fact { margin: 0 0 21px; }
+
+      .fact dt {
+        margin-bottom: 6px;
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.4;
+      }
+
+      .fact dd {
+        margin: 0;
+        color: var(--ink);
+        font-size: 13px;
+      }
+
+      .fact dd span { color: var(--coral); }
+
+      #scene {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        outline: none;
+      }
+
+      .scene-fade {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1;
+        height: 22vh;
+        pointer-events: none;
+        background: linear-gradient(to bottom, transparent, rgba(5, 12, 14, 0.78));
+      }
+
+      .bottom-bar {
+        position: absolute;
+        right: 42px;
+        bottom: 28px;
+        left: 42px;
+        z-index: 3;
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+      }
+
+      .caption {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        color: var(--muted);
+        font-size: 10px;
+      }
+
+      .caption-line { width: 30px; height: 1px; background: var(--coral); }
+
+      .controls {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .control-label {
+        margin-right: 5px;
+        color: var(--muted);
+        font-size: 9px;
+      }
+
+      .control {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        min-height: 34px;
+        padding: 0 13px;
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        background: rgba(8, 18, 20, 0.55);
+        color: var(--muted);
+        cursor: pointer;
+        font-size: 10px;
+        transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
+      }
+
+      .control:hover, .control:focus-visible, .control[aria-pressed="true"] {
+        border-color: rgba(184, 242, 207, 0.62);
+        color: var(--mint);
+        background: rgba(25, 51, 48, 0.62);
+      }
+
+      .control:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }
+
+      .control svg { width: 12px; height: 12px; fill: currentColor; }
+
+      .hint {
+        position: absolute;
+        right: 50%;
+        bottom: 29px;
+        z-index: 2;
+        display: flex;
+        gap: 7px;
+        align-items: center;
+        color: rgba(145, 167, 163, 0.72);
+        font-family: 'DM Mono', monospace;
+        font-size: 9px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        transform: translateX(50%);
+        pointer-events: none;
+      }
+
+      .mouse {
+        width: 13px;
+        height: 18px;
+        border: 1px solid currentColor;
+        border-radius: 8px;
+      }
+
+      .mouse::after {
+        display: block;
+        width: 2px;
+        height: 4px;
+        margin: 3px auto 0;
+        content: '';
+        border-radius: 2px;
+        background: currentColor;
+      }
+
+      .noscript {
+        position: absolute;
+        inset: 50% auto auto 50%;
+        transform: translate(-50%, -50%);
+        color: var(--ink);
+      }
+
+      @media (max-width: 800px) {
+        .topbar { padding: 22px 24px; }
+        .intro { top: 15vh; left: 24px; width: 220px; }
+        h1 { font-size: clamp(44px, 12vw, 64px); }
+        .intro-copy { margin-top: 17px; font-size: 12px; line-height: 1.55; }
+        .facts { top: auto; right: 24px; bottom: 94px; width: 150px; }
+        .facts-heading { margin-bottom: 15px; }
+        .fact { margin-bottom: 11px; }
+        .fact:nth-last-child(-n+2) { display: none; }
+        .bottom-bar { right: 24px; bottom: 20px; left: 24px; }
+        .caption { display: none; }
+        .hint { bottom: 67px; right: 24px; transform: none; }
+        .control-label { display: none; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Kasumi / 01</div>
+        <div class="scene-id">A small world, <span>after rain</span></div>
+      </header>
+
+      <section class="intro" aria-labelledby="title">
+        <p class="eyebrow">Spring study · 06:18 PM</p>
+        <h1 id="title">Sakura<br /><em>after rain.</em></h1>
+        <p class="intro-copy">A quiet pocket of Kyoto, rebuilt in light, stone and blossom. Take a slow look around.</p>
+      </section>
+
+      <aside class="facts" aria-label="Garden notes">
+        <div class="facts-heading mono"><span>Garden notes</span><span class="live-dot" aria-label="Scene active"></span></div>
+        <dl>
+          <div class="fact"><dt class="mono">Primary study</dt><dd>Sakura <span>／</span> 桜</dd></div>
+          <div class="fact"><dt class="mono">Found nearby</dt><dd>Stone lantern</dd></div>
+          <div class="fact"><dt class="mono">Water detail</dt><dd>Koi pond</dd></div>
+        </dl>
+      </aside>
+
+      <canvas id="scene" aria-label="Interactive 3D voxel diorama of a Japanese garden with a sakura tree"></canvas>
+      <div class="scene-fade" aria-hidden="true"></div>
+
+      <div class="hint" aria-hidden="true"><span class="mouse"></span> drag to orbit · scroll to zoom</div>
+      <footer class="bottom-bar">
+        <div class="caption"><span class="caption-line"></span><span>雨上がり / ameagari</span></div>
+        <div class="controls" aria-label="Scene controls">
+          <span class="control-label">View</span>
+          <button class="control" id="autoRotate" type="button" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 1-7.75 6h2.06A6 6 0 1 0 12 6c-1.7 0-3.2.7-4.3 1.8L10 10H4V4l2.25 2.25A7.95 7.95 0 0 1 12 4Z"/></svg>
+            Drift
+          </button>
+          <button class="control" id="resetView" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h6v2H7v4H5V5Zm8 0h6v6h-2V7h-4V5ZM5 13h2v4h4v2H5v-6Zm12 0h2v6h-6v-2h4v-4Z"/></svg>
+            Reset
+          </button>
+        </div>
+      </footer>
+    </main>
+
+    <script>
+      window.addEventListener('error', (event) => { document.documentElement.dataset.sceneError = event.error?.message || event.message || 'unknown error'; });
+      window.addEventListener('unhandledrejection', (event) => { document.documentElement.dataset.sceneError = event.reason?.message || String(event.reason) || 'unhandled rejection'; });
+    </script>
+    <script type="importmap">
+      {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+    </script>
+    <script type="module">
+      import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+      import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+
+      const canvas = document.querySelector('#scene');
+      const page = document.querySelector('.page');
+      const autoRotateButton = document.querySelector('#autoRotate');
+      const resetButton = document.querySelector('#resetView');
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color('#091719');
+      scene.fog = new THREE.Fog('#091719', 15, 27);
+
+      const camera = new THREE.PerspectiveCamera(29, 1, 0.1, 100);
+      const initialCamera = new THREE.Vector3(8.8, 5.65, 9.1);
+      camera.position.copy(initialCamera);
+
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+
+      const controls = new OrbitControls(camera, canvas);
+      controls.target.set(0, 1.8, 0);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.055;
+      controls.minDistance = 7.3;
+      controls.maxDistance = 15;
+      controls.minPolarAngle = Math.PI * 0.29;
+      controls.maxPolarAngle = Math.PI * 0.49;
+      controls.autoRotate = true;
+      controls.autoRotateSpeed = 0.55;
+      controls.enablePan = false;
+
+      const world = new THREE.Group();
+      scene.add(world);
+
+      const palette = {
+        ground: 0x496c5e,
+        groundDark: 0x294b44,
+        moss: 0x77967b,
+        trunk: 0x593d35,
+        trunkLight: 0x795048,
+        branch: 0x6b4740,
+        blossom: 0xffb9bb,
+        blossomLight: 0xffd2c8,
+        blossomDark: 0xc97b88,
+        water: 0x164f59,
+        waterLight: 0x59a7a1,
+        stone: 0x8da49a,
+        stoneDark: 0x516c66,
+        red: 0xb85e62,
+        redLight: 0xe28c7b,
+        gold: 0xe6b975,
+        paper: 0xffead5
+      };
+
+      const ripples = [], fallingPetals = [], lanterns = [], fireflies = [];
+
+      const mat = (color, roughness = 0.82, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness, ...extra });
+      const materials = {
+        ground: mat(palette.ground), groundDark: mat(palette.groundDark), moss: mat(palette.moss),
+        trunk: mat(palette.trunk), trunkLight: mat(palette.trunkLight), branch: mat(palette.branch),
+        blossom: mat(palette.blossom), blossomLight: mat(palette.blossomLight), blossomDark: mat(palette.blossomDark),
+        water: mat(palette.water, 0.45, { metalness: 0.05 }), waterLight: mat(palette.waterLight, 0.42),
+        stone: mat(palette.stone), stoneDark: mat(palette.stoneDark), red: mat(palette.red), redLight: mat(palette.redLight),
+        gold: mat(palette.gold, 0.55, { emissive: palette.gold, emissiveIntensity: 0.18 }), paper: mat(palette.paper),
+        dark: mat(0x132627), bamboo: mat(0x759b6c), bambooDark: mat(0x486952),
+      };
+
+      const box = (size, material, position, group = world) => {
+        const mesh = new THREE.Mesh(new THREE.BoxGeometry(...size), material);
+        mesh.position.set(...position);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        group.add(mesh);
+        return mesh;
+      };
+
+      const cylinder = (radiusTop, radiusBottom, height, radial, material, position, group = world) => {
+        const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radiusTop, radiusBottom, height, radial), material);
+        mesh.position.set(...position);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        group.add(mesh);
+        return mesh;
+      };
+
+      const lowPoly = (radius, height, radial, material, position, group = world) => {
+        const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.86, radius, height, radial), material);
+        mesh.position.set(...position);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        group.add(mesh);
+        return mesh;
+      };
+
+      function createIsland() {
+        cylinder(4.95, 4.7, 0.46, 14, materials.groundDark, [0, -0.36, 0]);
+        cylinder(4.62, 4.48, 0.35, 14, materials.ground, [0, -0.04, 0]);
+        cylinder(3.98, 3.88, 0.12, 14, materials.moss, [0, 0.19, 0]);
+        // Stepped island edge reads as a hand-built voxel plinth.
+        const edgeBlocks = [
+          [-3.6, 0.1, -2.7, 1.1, 0.22, 0.66], [2.8, 0.1, -3.1, 1.2, 0.22, 0.62],
+          [3.7, 0.1, 1.7, 0.9, 0.22, 0.72], [-2.8, 0.1, 3.15, 1.4, 0.22, 0.56],
+          [-4.08, 0.1, 0.3, 0.45, 0.22, 1.1], [1.5, 0.1, 3.45, 0.8, 0.22, 0.45]
+        ];
+        edgeBlocks.forEach(([x, y, z, sx, sy, sz]) => box([sx, sy, sz], materials.groundDark, [x, y, z]));
+        // A blocky stepping-stone path toward the tree.
+        [[-2.7,0.28,2.1],[-2.05,0.28,1.54],[-1.48,0.28,0.99],[-0.9,0.28,0.46]].forEach(([x,y,z], i) => {
+          cylinder(0.34 - i * 0.025, 0.4 - i * 0.025, 0.14, 6, materials.stone, [x, y, z]);
+        });
+      }
+
+      function createPond() {
+        const pond = new THREE.Group();
+        pond.position.set(2.05, 0.28, 0.95);
+        world.add(pond);
+        const edge = new THREE.Mesh(new THREE.CylinderGeometry(1.58, 1.7, 0.17, 12), materials.groundDark);
+        edge.scale.set(1.08, 1, 0.68); edge.receiveShadow = true; pond.add(edge);
+        const surface = new THREE.Mesh(new THREE.CylinderGeometry(1.41, 1.53, 0.07, 12), materials.water);
+        surface.scale.set(1.08, 1, 0.68); surface.position.y = 0.1; surface.receiveShadow = true; pond.add(surface);
+        [0.44, 0.82, 1.16].forEach((radius, i) => {
+          const ring = new THREE.Mesh(new THREE.TorusGeometry(radius, 0.014, 5, 20), materials.waterLight);
+          ring.rotation.x = Math.PI / 2; ring.scale.z = 0.62; ring.position.set(-0.16, 0.145 + i * 0.003, 0.05); ring.userData.phase = i * 0.6; pond.add(ring);
+          ripples.push(ring);
+        });
+        // One angular koi, kept small so the water remains the quiet detail.
+        const koi = new THREE.Group();
+        koi.position.set(0.42, 0.17, 0.28); koi.rotation.y = -0.45; pond.add(koi);
+        box([0.48, 0.11, 0.2], materials.redLight, [0, 0, 0], koi);
+        box([0.17, 0.08, 0.15], materials.paper, [-0.11, 0.06, 0], koi);
+        box([0.18, 0.025, 0.16], materials.red, [-0.25, 0.01, 0], koi);
+        box([0.18, 0.03, 0.06], materials.redLight, [0.26, 0.03, 0], koi);
+      }
+
+      function createBridge() {
+        const bridge = new THREE.Group();
+        bridge.position.set(2.05, 0.3, 0.95);
+        world.add(bridge);
+        // Seven separate planks give the pond a readable, tactile voxel rhythm.
+        for (let i = -3; i <= 3; i++) {
+          const x = i * 0.31;
+          const plank = box([0.27, 0.13, 0.88], i % 2 ? materials.trunk : materials.trunkLight, [x, 0.48 + Math.abs(i) * 0.035, 0], bridge);
+          plank.rotation.z = i * 0.018;
+        }
+        [-0.33, 0.33].forEach((z) => {
+          [-0.98, 0.98].forEach((x) => box([0.1, 0.58, 0.1], materials.trunk, [x, 0.76, z], bridge));
+          box([1.95, 0.1, 0.1], materials.trunkLight, [0, 1.04, z], bridge);
+        });
+        // Small brass end caps catch the warm lantern light.
+        [-0.98, 0.98].forEach((x) => box([0.15, 0.08, 0.15], materials.gold, [x, 1.08, -0.33], bridge));
+      }
+
+      function createTree() {
+        const tree = new THREE.Group();
+        tree.position.set(-0.55, 0.3, -0.15);
+        world.add(tree);
+        // Chunked trunk: octagonal segments keep the silhouette graphic rather than smooth.
+        cylinder(0.4, 0.56, 1.25, 7, materials.trunk, [0, 0.82, 0], tree);
+        cylinder(0.28, 0.4, 1.3, 7, materials.trunkLight, [-0.04, 1.92, -0.01], tree).rotation.z = -0.04;
+        const branchGroup = new THREE.Group(); tree.add(branchGroup);
+        const branches = [
+          [0.28, 2.55, 0.02, 1.55, 0.14, 0.14, -0.44], [-0.36, 2.63, -0.04, 1.45, 0.16, 0.15, 0.56],
+          [0.05, 3.05, 0, 1.1, 0.12, 0.12, -0.12], [-0.6, 3.12, 0.02, 1.05, 0.13, 0.13, 0.64],
+          [0.67, 3.23, -0.12, 0.96, 0.11, 0.11, -0.74], [-0.08, 3.54, 0, 0.8, 0.1, 0.1, 0.2]
+        ];
+        branches.forEach(([x,y,z,len,sx,sz,rot], i) => {
+          const b = box([len, 0.15 + (i % 2) * 0.03, 0.16], materials.branch, [x, y, z], branchGroup);
+          b.rotation.z = rot;
+        });
+        // Exaggerated roots make the low-poly tree feel planted in the island.
+        [[-0.48,0.38,0.15,0.9,0.22,0.32,-0.3],[0.45,0.38,0.12,0.9,0.22,0.3,0.35],[-0.08,0.39,0.45,0.75,0.2,0.3,0.02]].forEach(([x,y,z,sx,sy,sz,rot]) => {
+          const root = box([sx, sy, sz], materials.trunk, [x,y,z], tree); root.rotation.y = rot;
+        });
+        const crowns = [
+          [-1.03,3.06,0.02,0.85],[-0.48,3.43,-0.05,0.94],[0.18,3.63,-0.02,0.92],[0.88,3.46,-0.09,0.86],
+          [1.22,3.01,0,0.67],[-1.33,2.72,0.02,0.62],[-0.18,4.05,-0.03,0.78],[0.57,4.02,-0.05,0.7],
+          [-0.96,3.75,0.01,0.62]
+        ];
+        crowns.forEach(([x,y,z,s], i) => addBlossomCluster(tree, [x,y,z], s, i));
+        // A few petals detach from the canopy and drift in front of the tree.
+        [[-1.5,2.45,0.2,0.04],[1.48,2.82,0.1,0.05],[-1.62,3.35,-0.1,0.045],[1.58,2.2,0.15,0.035]].forEach((position, i) => {
+          const petal = box([position[3] * 2, position[3], position[3] * 1.1], i % 2 ? materials.blossomLight : materials.blossom, position);
+          petal.userData.fall = i * 1.3; fallingPetals.push(petal);
+        });
+      }
+
+      function addBlossomCluster(group, position, scale, seed) {
+        const cluster = new THREE.Group();
+        cluster.position.set(...position);
+        cluster.scale.setScalar(scale);
+        group.add(cluster);
+        const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.72, 1), seed % 3 === 0 ? materials.blossomDark : materials.blossom);
+        core.scale.set(1.1, 0.76, 0.82); core.castShadow = true; cluster.add(core);
+        const accents = [[-0.45,0.16,0.26],[0.32,0.28,0.26],[0.46,-0.1,-0.25],[-0.12,-0.25,0.34],[0.02,0.3,-0.42]];
+        accents.forEach(([x,y,z], i) => {
+          const petal = new THREE.Mesh(new THREE.BoxGeometry(0.27, 0.2, 0.25), i % 3 === 0 ? materials.blossomLight : materials.blossom);
+          petal.position.set(x, y, z); petal.rotation.set(i * 0.2, i * 0.34, i * 0.28); petal.castShadow = true; cluster.add(petal);
+        });
+        const center = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, 0.14), materials.gold); center.position.set(0.12, 0.06, 0.58); cluster.add(center);
+
+        // Small five-petal blooms break up the larger canopy voxels and make the subject read as sakura, not candy floss.
+        [[-0.3, 0.08, 0.63, 0.74], [0.32, -0.12, 0.56, 0.58], [0.02, 0.32, 0.48, 0.52]].forEach(([x, y, z, flowerScale], i) => {
+          const flower = new THREE.Group(); flower.position.set(x, y, z); flower.scale.setScalar(flowerScale); cluster.add(flower);
+          for (let petalIndex = 0; petalIndex < 5; petalIndex++) {
+            const angle = petalIndex * Math.PI * 0.4;
+            const petal = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.075, 0.12), petalIndex === 2 ? materials.blossomLight : materials.blossom);
+            petal.position.set(Math.cos(angle) * 0.11, Math.sin(angle) * 0.11, 0);
+            petal.rotation.z = angle + 0.18; petal.castShadow = true; flower.add(petal);
+          }
+          const flowerCenter = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.075, 0.075), materials.gold);
+          flowerCenter.position.z = 0.075; flower.add(flowerCenter);
+        });
+      }
+
+      function createTorii() {
+        const torii = new THREE.Group(); torii.position.set(-2.8, 0.28, -1.35); torii.rotation.y = -0.06; world.add(torii);
+        box([0.25, 2.42, 0.25], materials.red, [-1.02, 1.2, 0], torii);
+        box([0.25, 2.42, 0.25], materials.red, [1.02, 1.2, 0], torii);
+        box([2.68, 0.21, 0.27], materials.red, [0, 2.37, 0], torii);
+        box([2.25, 0.24, 0.3], materials.redLight, [0, 2.04, 0], torii);
+        box([1.28, 0.2, 0.24], materials.red, [0, 1.74, 0], torii);
+        box([0.25, 0.22, 0.4], materials.redLight, [-1.17, 2.38, 0], torii);
+        box([0.25, 0.22, 0.4], materials.redLight, [1.17, 2.38, 0], torii);
+      }
+
+      function createLantern() {
+        const lantern = new THREE.Group(); lantern.position.set(2.85, 0.3, -1.25); world.add(lantern);
+        cylinder(0.33, 0.44, 0.18, 5, materials.stoneDark, [0, 0.09, 0], lantern);
+        cylinder(0.14, 0.18, 0.92, 6, materials.stone, [0, 0.62, 0], lantern);
+        box([0.5, 0.16, 0.5], materials.stone, [0, 1.1, 0], lantern);
+        box([0.34, 0.36, 0.34], materials.dark, [0, 1.36, 0], lantern);
+        const glow = box([0.18, 0.18, 0.18], materials.gold, [0, 1.37, 0], lantern); glow.material.emissiveIntensity = 0.48;
+        cylinder(0.37, 0.28, 0.16, 5, materials.stone, [0, 1.64, 0], lantern);
+        const cap = cylinder(0.06, 0.22, 0.32, 5, materials.stoneDark, [0, 1.86, 0], lantern); cap.rotation.y = Math.PI / 5;
+        lantern.userData.glow = glow;
+        lanterns.push(lantern);
+      }
+
+      function createBamboo() {
+        const bamboo = new THREE.Group(); bamboo.position.set(1.68, 0.26, -2.38); world.add(bamboo);
+        [[-0.32, 0.1, 0.12, 2.5, -0.04], [0.04, 0.08, 0.06, 2.8, 0.08], [0.38, 0.12, 0, 2.25, -0.1]].forEach(([x,y,z,h,lean], i) => {
+          const stem = cylinder(0.075, 0.09, h, 7, i === 1 ? materials.bamboo : materials.bambooDark, [x, y + h / 2, z], bamboo); stem.rotation.z = lean;
+          for (let n = 1; n < 4; n++) box([0.2, 0.05, 0.2], materials.bamboo, [x, y + n * h / 4, z], bamboo);
+        });
+        [[-0.62,2.15,0.08,-0.5],[0.67,1.85,0.04,0.45],[-0.42,2.55,0.05,-0.3],[0.52,2.42,0.04,0.38]].forEach(([x,y,z,r]) => {
+          const leaf = box([0.64,0.055,0.18], materials.bamboo, [x,y,z], bamboo); leaf.rotation.z = r;
+        });
+      }
+
+      function createTeaSet() {
+        const table = new THREE.Group(); table.position.set(-2.25, 0.27, 1.52); world.add(table);
+        cylinder(0.52, 0.56, 0.09, 8, materials.stoneDark, [0, 0.58, 0], table);
+        cylinder(0.08, 0.12, 0.58, 6, materials.stoneDark, [0, 0.28, 0], table);
+        const tray = box([0.62, 0.07, 0.42], materials.red, [0, 0.67, 0], table);
+        const cup = cylinder(0.14, 0.17, 0.17, 8, materials.paper, [-0.13, 0.79, 0], table); cup.rotation.z = 0.03;
+        cylinder(0.1, 0.11, 0.03, 8, materials.gold, [-0.13, 0.89, 0], table);
+        const cup2 = cylinder(0.12, 0.15, 0.15, 8, materials.paper, [0.17, 0.78, 0.03], table); cup2.rotation.z = -0.04;
+        cylinder(0.09, 0.1, 0.03, 8, materials.gold, [0.17, 0.87, 0.03], table);
+        tray.rotation.y = -0.18;
+      }
+
+      function createFireflies() {
+        const glow = new THREE.MeshBasicMaterial({ color: 0xffd997, transparent: true, opacity: 0.86 });
+        const points = [[1.9,1.55,1.4], [2.7,2.0,0.35], [2.3,1.25,-0.2], [1.15,2.15,0.5], [0.9,1.15,1.35], [3.2,1.1,0.8], [-1.9,1.2,1.1], [1.0,2.75,-0.8]];
+        points.forEach(([x, y, z], i) => {
+          const firefly = new THREE.Mesh(new THREE.SphereGeometry(0.035, 6, 4), glow);
+          firefly.position.set(x, y, z);
+          firefly.userData = { baseY: y, phase: i * 0.81 };
+          world.add(firefly); fireflies.push(firefly);
+        });
+      }
+
+      function createMoon() {
+        const moon = new THREE.Mesh(
+          new THREE.CircleGeometry(1.08, 18),
+          new THREE.MeshBasicMaterial({ color: 0xd4eee2, transparent: true, opacity: 0.13, depthWrite: false })
+        );
+        moon.position.set(4.8, 6.65, -7.4);
+        scene.add(moon);
+        const halo = new THREE.Mesh(
+          new THREE.CircleGeometry(1.48, 18),
+          new THREE.MeshBasicMaterial({ color: 0x86bdae, transparent: true, opacity: 0.035, depthWrite: false })
+        );
+        halo.position.copy(moon.position); scene.add(halo);
+      }
+
+      createIsland(); createPond(); createBridge(); createTree(); createTorii(); createLantern(); createBamboo(); createTeaSet(); createFireflies(); createMoon();
+
+      // A restrained star field makes the glassy evening background feel deep without competing with the diorama.
+      const starGeometry = new THREE.BufferGeometry();
+      const starPositions = [];
+      for (let i = 0; i < 100; i++) {
+        const angle = Math.random() * Math.PI * 2, radius = 12 + Math.random() * 10;
+        starPositions.push(Math.cos(angle) * radius, 3 + Math.random() * 7, Math.sin(angle) * radius - 6);
+      }
+      starGeometry.setAttribute('position', new THREE.Float32BufferAttribute(starPositions, 3));
+      scene.add(new THREE.Points(starGeometry, new THREE.PointsMaterial({ color: 0xbfe2d0, size: 0.035, transparent: true, opacity: 0.58 })));
+
+      scene.add(new THREE.HemisphereLight(0xa9d1c2, 0x1a2522, 2.15));
+      const moon = new THREE.DirectionalLight(0xcfe7da, 2.7); moon.position.set(-5, 10, 5); moon.castShadow = true;
+      moon.shadow.mapSize.set(2048, 2048); moon.shadow.camera.left = -7; moon.shadow.camera.right = 7; moon.shadow.camera.top = 8; moon.shadow.camera.bottom = -6; moon.shadow.bias = -0.0005; scene.add(moon);
+      const warm = new THREE.PointLight(0xffb185, 4.2, 8, 2); warm.position.set(2.7, 1.8, -1.25); scene.add(warm);
+
+      function resize() {
+        const width = page.clientWidth, height = page.clientHeight;
+        camera.aspect = width / height; camera.updateProjectionMatrix(); renderer.setSize(width, height, false);
+      }
+      window.addEventListener('resize', resize); resize();
+
+      autoRotateButton.addEventListener('click', () => {
+        controls.autoRotate = !controls.autoRotate;
+        autoRotateButton.setAttribute('aria-pressed', String(controls.autoRotate));
+      });
+
+      resetButton.addEventListener('click', () => {
+        camera.position.copy(initialCamera); controls.target.set(0, 1.8, 0); controls.update();
+      });
+
+      const clock = new THREE.Clock();
+      function animate() {
+        requestAnimationFrame(animate);
+        const elapsed = clock.getElapsedTime();
+        controls.update();
+        ripples.forEach((ring, i) => {
+          const pulse = (Math.sin(elapsed * 1.25 + ring.userData.phase) + 1) / 2;
+          ring.scale.set(1 + pulse * 0.05, 1, 1 + pulse * 0.05);
+          ring.material.opacity = 0.3 + pulse * 0.35;
+          ring.material.transparent = true;
+        });
+        fallingPetals.forEach((petal, i) => { petal.position.y += Math.sin(elapsed * 0.7 + petal.userData.fall) * 0.0008; petal.rotation.y += 0.003 + i * 0.0003; });
+        lanterns.forEach((lantern, i) => { lantern.userData.glow.material.emissiveIntensity = 0.38 + Math.sin(elapsed * 2.2 + i) * 0.08; });
+        fireflies.forEach((firefly) => {
+          firefly.position.y = firefly.userData.baseY + Math.sin(elapsed * 0.9 + firefly.userData.phase) * 0.08;
+          firefly.material.opacity = 0.56 + (Math.sin(elapsed * 2.5 + firefly.userData.phase) + 1) * 0.18;
+        });
+        renderer.render(scene, camera);
+      }
+      animate();
+    </script>
+  </body>
+</html>
