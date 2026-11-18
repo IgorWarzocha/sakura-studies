@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react';
 
 // Pi session estimates in USD. Dioramas include their follow-up turns; landscapes include delegated agents.
 const studies = [
+  { id: 'astra-6-2', name: 'Astra 6.2', title: 'Sakura Garden', kind: 'diorama', path: '/models/astra-6-2/', estimatedCostUsd: 7.904608 },
+  { id: 'sol-6-2', name: 'Sol 6.2', title: 'Sakura Sanctuary', kind: 'diorama', path: '/models/sol-6-2/', estimatedCostUsd: 0.9030456 },
   { id: 'astra', name: 'Astra 6', title: 'Komorebi', kind: 'diorama', path: '/models/astra/', estimatedCostUsd: 7.318266 },
   { id: 'sol', name: 'Sol 6', title: 'Hanami', kind: 'diorama', path: '/models/sol/', estimatedCostUsd: 0.8586508 },
   { id: 'luna', name: 'Luna 6', title: 'Hana no Shima', kind: 'diorama', path: '/models/luna/', estimatedCostUsd: 0.04021076 },
@@ -12,6 +14,8 @@ const studies = [
   { id: 'terra-5-6', name: 'Terra 5.6', title: 'Hanami', kind: 'diorama', path: '/models/terra-5-6/', estimatedCostUsd: 0.629824 },
   { id: 'luna-5-6', name: 'Luna 5.6', title: 'Kasumi', kind: 'diorama', path: '/models/luna-5-6/', estimatedCostUsd: 0.17078344 },
   { id: 'sol-5-6', name: 'Sol 5.6', title: 'Hanami', kind: 'diorama', path: '/models/sol-5-6/', estimatedCostUsd: 1.6286016 },
+  { id: 'astra-6-2-landscape', name: 'Astra 6.2', title: 'Sakura Valley', kind: 'landscape', path: '/models/astra-6-2/landscape/', estimatedCostUsd: 5.981472 },
+  { id: 'sol-6-2-landscape', name: 'Sol 6.2', title: 'Sakura Valley', kind: 'landscape', path: '/models/sol-6-2-landscape/', estimatedCostUsd: 0.9615724 },
   { id: 'astra-6-landscape', name: 'Astra 6', title: 'Sakura Valley', kind: 'landscape', path: '/models/astra-6-landscape/', estimatedCostUsd: 18.9497578 },
   { id: 'sol-6-landscape', name: 'Sol 6', title: 'The Sakura Path', kind: 'landscape', path: '/models/sol-6-landscape/', estimatedCostUsd: 4.1877976 },
   { id: 'luna-6-landscape', name: 'Luna 6', title: 'Hana no Shima', kind: 'landscape', path: '/models/luna-6-landscape/explore.html', estimatedCostUsd: 0.30432864 },
@@ -61,7 +65,7 @@ export default function Home() {
               Landscapes
             </button>
           </nav>
-          <nav className="choices" data-kind={study.kind} aria-label="Choose a model">
+          <nav className="choices" aria-label="Choose a model">
             {studies.filter((entry) => entry.kind === study.kind).map((entry) => (
               <button
                 key={entry.id}
