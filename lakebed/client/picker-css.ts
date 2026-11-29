@@ -1,5 +1,4 @@
-@import 'tailwindcss';
-
+export const pickerCss = `
 :root { color-scheme: dark; font-family: Arial, Helvetica, sans-serif; }
 * { box-sizing: border-box; }
 html, body { margin: 0; min-height: 100%; }
@@ -42,3 +41,4 @@ h1 { margin: 0; font-size: clamp(19px, 2vw, 29px); font-weight: 500; letter-spac
 @media (max-width: 540px) { .choices { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 359px) { .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .choice { transition: none; } }
+`;
