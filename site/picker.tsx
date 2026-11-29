@@ -1,6 +1,5 @@
+import { render } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
-import { studyUrl } from '../shared/hosting';
-import { pickerCss } from './picker-css';
 
 const defaultStudy = {
   id: 'astra',
@@ -131,7 +130,7 @@ const studies = [
     name: 'Sol 6.1',
     title: 'Sakura Valley',
     kind: 'landscape',
-    path: '/models/sol-6-1-landscape/',
+    path: '/models/sol-6-1-landscape/study.html',
     estimatedCostUsd: 5.9760108,
   },
   {
@@ -155,7 +154,7 @@ function currentStudy(): StudyId {
   return studies.find((study) => study.id === model)?.id ?? defaultStudy.id;
 }
 
-export function App() {
+function App() {
   const [selected, setSelected] = useState(currentStudy);
 
   useEffect(() => {
@@ -165,7 +164,7 @@ export function App() {
   }, []);
 
   const study = studies.find((entry) => entry.id === selected) ?? defaultStudy;
-  const url = studyUrl(study.path);
+  const url = `.${study.path}`;
 
   function choose(id: StudyId) {
     if (id === selected) return;
@@ -177,7 +176,6 @@ export function App() {
 
   return (
     <main className="picker">
-      <style>{pickerCss}</style>
       <header className="masthead">
         <div className="identity">
           <h1>Sakura studies</h1>
@@ -245,3 +243,7 @@ export function App() {
     </main>
   );
 }
+
+const root = document.getElementById('app');
+if (!root) throw new Error('Missing Sakura picker root');
+render(<App />, root);

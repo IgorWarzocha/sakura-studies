@@ -1,9 +1,15 @@
 import { execFileSync } from 'node:child_process';
-import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import {
+  copyFile,
+  mkdir,
+  mkdtemp,
+  readFile,
+  writeFile,
+} from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { pickerBase } from '../lakebed/shared/hosting.ts';
+import { build } from 'esbuild';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const git = (...args) => execFileSync('git', args, { cwd: root });
@@ -34,16 +40,38 @@ for (const { path, id } of files) {
   await writeFile(output, git('cat-file', 'blob', id));
 }
 
-// This study was built with the original host's absolute paths. Serve its
-// bundle from the Pages project path and return visitors to the Lakebed picker.
-const solPage = join(destination, 'models/sol-6-1-landscape/index.html');
+// Lakebed still uses this directory's index.html. Keep that URL's link
+// behaviour intact and give the Pages picker its own entry to the same study.
+const solDir = join(destination, 'models/sol-6-1-landscape');
+const solPage = join(solDir, 'index.html');
 const html = await readFile(solPage, 'utf8');
-await writeFile(
-  solPage,
-  html
-    .replaceAll('="/models/sol-6-1-landscape/', '="./')
-    .replaceAll('href="/?model=', `href="${pickerBase}?model=`),
-);
-
-await writeFile(join(destination, '.nojekyll'), '');
+const solHtml = html.replaceAll('="/models/sol-6-1-landscape/', '="./');
+await Promise.all([
+  writeFile(
+    solPage,
+    solHtml.replaceAll(
+      'href="/?model=',
+      'href="https://gpt6-sakura-full-environment.lakebed.app/?model=',
+    ),
+  ),
+  writeFile(
+    join(solDir, 'study.html'),
+    solHtml.replaceAll('href="/?model=', 'href="../../?model='),
+  ),
+  ...['index.html', 'picker.css', 'favicon.svg'].map((file) =>
+    copyFile(join(root, 'site', file), join(destination, file)),
+  ),
+  build({
+    absWorkingDir: root,
+    entryPoints: ['site/picker.tsx'],
+    outfile: join(destination, 'picker.js'),
+    bundle: true,
+    minify: true,
+    format: 'esm',
+    target: 'es2022',
+    jsx: 'automatic',
+    jsxImportSource: 'preact',
+  }),
+  writeFile(join(destination, '.nojekyll'), ''),
+]);
 console.log(destination);
