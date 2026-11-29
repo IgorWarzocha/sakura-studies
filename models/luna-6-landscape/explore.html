@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#253b38" />
+    <title>Hana no Shima — Walk the blossom path</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap"
+      rel="stylesheet" />
+    <link rel="stylesheet" href="explore.css" />
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js"
+      }
+    }
+    </script>
+    <script type="module" src="explore.js"></script>
+  </head>
+  <body>
+    <div id="viewport"
+      aria-label="Walk through a Japanese spring valley with a sakura grove, shrine, torii gate, and river bridge"></div>
+    <div class="shade" aria-hidden="true"></div>
+    <header><span class="seal" aria-hidden="true">花</span><span>Field notes <i>·</i> Kyoto, Japan</span></header>
+    <aside class="location"
+      aria-live="polite"><span class="location-dot"></span><span id="place">The valley path</span></aside>
+    <main class="welcome" id="welcome">
+      <p class="overline">A walk through spring <span>— 01</span></p>
+      <h1>Hana no<br /><em>Shima.</em></h1>
+      <p
+        class="intro">Follow the river to the old sakura grove. Take the bridge, pass beneath the torii, and wander wherever the petals lead.</p>
+      <button class="enter" id="enter"
+        type="button"><span>Enter the landscape</span><span aria-hidden="true">↗</span></button>
+      <p class="entry-note">A quiet place to take your time</p>
+    </main>
+    <div class="instructions" id="instructions" aria-live="polite">
+      <span
+        id="instructionText">WASD to walk <i>·</i> Mouse to look <i>·</i> Shift to hurry</span>
+      <span class="key">Esc to release</span>
+    </div>
+    <div class="touch-stick" id="stick" aria-hidden="true"><span></span></div>
+    <button class="resume" id="resume"
+      type="button">Click to look around</button>
+    <div class="loading"
+      id="loading"><span class="seal" aria-hidden="true">花</span><span>Spring is waiting</span></div>
+  </body>
+</html>

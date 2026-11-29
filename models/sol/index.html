@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3f0e8" />
+    <meta name="description" content="A little floating world beneath the cherry blossoms." />
+    <title>Hanami | A little world in bloom</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="page" id="page">
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="Hanami, back to the beginning">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+          <span>hanami<span class="brand-dot">.</span></span>
+        </a>
+        <span class="topbar-note">A POCKET-SIZED ESCAPE <span class="note-divider">/</span> 001</span>
+        <span class="topbar-season"><span class="season-dot"></span> SPRING, ALWAYS</span>
+      </header>
+
+      <section class="experience" id="home" aria-labelledby="hero-title">
+        <div class="story">
+          <div class="eyebrow"><span class="eyebrow-line"></span> LITTLE WORLDS · JAPAN</div>
+          <p class="vertical-japanese" lang="ja">花の下で、ひと休み。</p>
+          <h1 id="hero-title">A little world<br />in <em>bloom.</em></h1>
+          <p class="intro">A quiet moment under the sakura. Wander around, watch the petals fall, and stay as long as you like.</p>
+          <div class="story-rule"></div>
+          <div class="chapter"><span class="chapter-number">01</span><span class="chapter-name">The cherry blossom garden</span></div>
+          <div class="story-bottom"><span class="little-flower" aria-hidden="true">✳</span><span>Made for the moments<br />between everything else.</span></div>
+        </div>
+
+        <div class="scene-panel" aria-label="Interactive 3D diorama of a Japanese cherry blossom garden. Drag to turn the scene, or use the arrow keys when focused." tabindex="0" id="scene-panel">
+          <div class="sun-disc" aria-hidden="true"></div>
+          <div class="scene-grain" aria-hidden="true"></div>
+          <canvas id="scene" aria-hidden="true"></canvas>
+          <div class="scene-corner corner-tl" aria-hidden="true"></div>
+          <div class="scene-corner corner-tr" aria-hidden="true"></div>
+          <div class="scene-corner corner-bl" aria-hidden="true"></div>
+          <div class="scene-corner corner-br" aria-hidden="true"></div>
+          <div class="scene-top"><span>SAKURA GARDEN</span><span class="scene-coord">35° 40′ N &nbsp; 139° 42′ E</span></div>
+          <div class="scene-index" aria-hidden="true">花 <span>01</span></div>
+          <div class="scene-bottom">
+            <span class="drag-hint"><span class="drag-icon" aria-hidden="true">↔</span> DRAG TO EXPLORE</span>
+            <span class="scene-caption">A small place to slow down.</span>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span class="footer-label">THE ART OF PAUSING</span>
+        <div class="controls" aria-label="Scene controls">
+          <button class="control" id="rotate-button" type="button" aria-pressed="true"><span class="control-icon" aria-hidden="true">↻</span><span>Auto rotate</span><span class="control-state">ON</span></button>
+          <span class="control-divider" aria-hidden="true"></span>
+          <button class="control" id="light-button" type="button" aria-pressed="false"><span class="control-icon sun-icon" aria-hidden="true">☼</span><span>Evening light</span><span class="control-state">OFF</span></button>
+        </div>
+        <span class="footer-right">TAKE A BREATH. STAY A WHILE. <span aria-hidden="true">✳</span></span>
+      </footer>
+    </main>
+    <script type="module" src="./scene.js"></script>
+  </body>
+</html>

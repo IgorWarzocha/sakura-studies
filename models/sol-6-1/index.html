@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8f4ef" />
+    <meta name="description" content="A little Japanese garden, made of little things. Find a moment of calm in an interactive sakura diorama." />
+    <title>Hanami — a miniature world by Komorebi</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.175.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.175.0/examples/jsm/"}}</script>
+  </head>
+  <body>
+    <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <symbol id="icon-flower" viewBox="0 0 24 24"><path d="M12 9C4 1 4 11 9 12c-10 2-3 9 1 4-2 10 8 7 5 1 8 6 10-4 3-5 7-7-3-10-6-3Z"/><circle cx="12" cy="12.5" r="2"/></symbol>
+        <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+        <symbol id="icon-leaf" viewBox="0 0 24 24"><path d="M19 4C9 3 3 7 5 14c2 7 12 7 14-10Z"/><path d="m5 21 10-11M9 17l-1-6m3 3 5 1"/></symbol>
+        <symbol id="icon-snow" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M3.6 10.5l4-1-.8-4M20.4 13.5l-4 1 .8 4M3.6 13.5l4 1-.8 4M20.4 10.5l-4-1 .8-4"/></symbol>
+        <symbol id="icon-sound" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 3a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+        <symbol id="icon-muted" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Zm5 4 5 6m0-6-5 6"/></symbol>
+        <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+        <symbol id="icon-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></symbol>
+        <symbol id="icon-camera" viewBox="0 0 24 24"><path d="M4 7h4l2-3h4l2 3h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></symbol>
+        <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+        <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20 14.2A8 8 0 0 1 9.8 4 8.1 8.1 0 1 0 20 14.2Z"/></symbol>
+        <symbol id="icon-drag" viewBox="0 0 24 24"><path d="M8 12V6a2 2 0 0 1 4 0v5-6a2 2 0 0 1 4 0v7-4a2 2 0 0 1 4 0v8c0 4-3 6-6 6h-2c-2 0-3-1-4-3l-4-5a2 2 0 0 1 3-2l1 1"/></symbol>
+        <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+        <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+        <symbol id="icon-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+        <symbol id="icon-details" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2"/></symbol>
+      </defs>
+    </svg>
+
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="brand" href="./" aria-label="Komorebi home">
+          <span class="brand-mark"><svg><use href="#icon-flower"/></svg></span>
+          <span class="brand-name">komorebi<span class="brand-definition">木漏れ日 · THE LIGHT BETWEEN LEAVES</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-link active" id="garden-nav">The garden</button>
+          <button class="nav-link" id="notes-nav">Field notes <span class="nav-dot"></span></button>
+        </nav>
+        <button class="sound-button" id="sound-button" aria-pressed="false" title="Turn on garden sounds">
+          <svg class="icon"><use href="#icon-muted"/></svg><span>Sound off</span>
+        </button>
+      </header>
+
+      <main>
+        <section class="garden-stage" aria-label="Interactive Japanese garden diorama">
+          <div class="intro">
+            <div class="eyebrow"><span></span>THE MINIATURE WORLDS &nbsp; / &nbsp; 001</div>
+            <h1>Hanami<em>.</em></h1>
+            <div class="title-japanese">花見<span>THE ART OF FLOWER VIEWING</span></div>
+            <p>An entire spring.<br>In one little world.</p>
+            <button class="explore-button" id="explore-button"><span>Explore the details</span><svg class="icon"><use href="#icon-arrow"/></svg></button>
+            <div class="intro-footnote"><span class="small-line"></span>Made to be looked at. Not rushed.</div>
+          </div>
+
+          <div class="scene" id="scene">
+            <canvas id="garden-canvas" aria-label="Detailed 3D sakura diorama with a torii gate, tea pavilion, red bridge, stone lanterns and swimming koi. Drag to rotate; scroll to zoom." tabindex="0"></canvas>
+            <div class="scene-loading" id="scene-loading"><span class="loading-flower">桜</span><span>Gathering the little things…</span></div>
+            <div class="hotspots" id="hotspots" hidden>
+              <button class="hotspot" data-landmark="sakura" aria-label="Learn about the sakura tree"><span class="hotspot-dot"></span><span class="hotspot-label">The sakura</span></button>
+              <button class="hotspot" data-landmark="torii" aria-label="Learn about the torii gate"><span class="hotspot-dot"></span><span class="hotspot-label">A quiet threshold</span></button>
+              <button class="hotspot" data-landmark="pond" aria-label="Learn about the koi pond"><span class="hotspot-dot"></span><span class="hotspot-label">Little lives below</span></button>
+              <button class="hotspot" data-landmark="pavilion" aria-label="Learn about the tea pavilion"><span class="hotspot-dot"></span><span class="hotspot-label">The tea pavilion</span></button>
+            </div>
+          </div>
+
+          <div class="location"><span class="location-dot"></span><span>INSPIRED BY KYOTO, JAPAN<small>35.0116° N &nbsp; 135.7681° E</small></span></div>
+          <div class="vertical-caption"><span>一期一会</span><small>ONE MOMENT, ONE MEETING</small></div>
+          <div class="scene-tools">
+            <button class="tool-button" id="cinema-button" aria-label="Enter focus view" aria-pressed="false" data-tooltip="Just you and the garden"><svg class="icon"><use href="#icon-expand"/></svg></button>
+            <button class="tool-button" id="details-button" aria-label="Toggle garden details" aria-pressed="false" data-tooltip="Discover the little things"><svg class="icon"><use href="#icon-details"/></svg></button>
+            <button class="tool-button" id="reset-button" aria-label="Reset camera" data-tooltip="Return to the beginning"><svg class="icon"><use href="#icon-reset"/></svg></button>
+            <button class="tool-button" id="capture-button" aria-label="Save a garden postcard" data-tooltip="Save a little memory"><svg class="icon"><use href="#icon-camera"/></svg></button>
+          </div>
+          <div class="scene-instructions"><svg class="icon"><use href="#icon-drag"/></svg><span>Drag to wander<span class="instruction-dot">·</span>Scroll to get closer</span></div>
+          <div class="scene-edition"><span class="edition-seal">春</span><div>A GARDEN IN BLOOM<small><span id="block-count">0</span> little pieces. One quiet place.</small></div></div>
+        </section>
+
+        <section class="garden-controls" aria-label="Garden atmosphere controls">
+          <div class="season-description">
+            <span class="season-kanji" id="season-kanji">春</span>
+            <div><div class="control-eyebrow" id="season-subtitle">THE SEASON OF NEW BEGINNINGS</div><div class="season-title" id="season-title">Spring, in full bloom.</div></div>
+          </div>
+          <div class="season-picker" aria-label="Choose a season">
+            <button class="season-button selected" data-season="spring" aria-pressed="true"><svg class="icon"><use href="#icon-flower"/></svg><span>Spring</span></button>
+            <button class="season-button" data-season="summer" aria-pressed="false"><svg class="icon"><use href="#icon-sun"/></svg><span>Summer</span></button>
+            <button class="season-button" data-season="autumn" aria-pressed="false"><svg class="icon"><use href="#icon-leaf"/></svg><span>Autumn</span></button>
+            <button class="season-button" data-season="winter" aria-pressed="false"><svg class="icon"><use href="#icon-snow"/></svg><span>Winter</span></button>
+          </div>
+          <div class="time-control">
+            <span class="control-eyebrow">A DIFFERENT LIGHT</span>
+            <div class="time-menu-wrap">
+              <button class="time-button" id="time-button" aria-haspopup="menu" aria-expanded="false"><svg class="icon" id="time-icon"><use href="#icon-sun"/></svg><span id="time-label">Daylight</span><svg class="icon chevron"><use href="#icon-chevron"/></svg></button>
+              <div class="time-menu" id="time-menu" role="menu" hidden>
+                <button role="menuitem" data-time="day"><svg class="icon"><use href="#icon-sun"/></svg>Daylight<span class="time-check">✓</span></button>
+                <button role="menuitem" data-time="golden"><svg class="icon"><use href="#icon-sun"/></svg>Golden hour<span class="time-check"></span></button>
+                <button role="menuitem" data-time="night"><svg class="icon"><use href="#icon-moon"/></svg>Moonlight<span class="time-check"></span></button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer"><span><span class="footer-spark">✧</span> Somewhere between real and imagined.</span><span class="footer-right">CRAFTED IN 3D. MEANT TO BE FELT. <svg class="footer-flower" aria-hidden="true"><use href="#icon-flower"/></svg></span></footer>
+    </div>
+
+    <button class="exit-cinema" id="exit-cinema"><svg class="icon"><use href="#icon-close"/></svg>Back to the gallery<span>ESC</span></button>
+    <dialog class="notes-dialog" id="notes-dialog">
+      <button class="dialog-close tool-button" aria-label="Close field notes"><svg class="icon"><use href="#icon-close"/></svg></button>
+      <div class="dialog-eyebrow">KOMOREBI / FIELD NOTES</div>
+      <div class="dialog-blossom">桜</div>
+      <h2>The beauty<br>of <em>being here.</em></h2>
+      <p class="dialog-lead">In Japan, <em>hanami</em> is the simple act of noticing the blossoms. A reminder that the most beautiful things don't stay forever.</p>
+      <div class="note-items">
+        <article><span>01</span><div><h3>The sakura</h3><p>A fleeting pink canopy. Cherry blossoms celebrate renewal, and the quiet beauty of impermanence.</p></div></article>
+        <article><span>02</span><div><h3>The torii</h3><p>A vermilion gate marks a threshold between the everyday and the sacred. A little invitation to be present.</p></div></article>
+        <article><span>03</span><div><h3>The garden</h3><p>A red arched bridge, swimming koi, a mossy raked garden, and a tiny fox guardian. Each detail belongs to a bigger moment of harmony.</p></div></article>
+        <article><span>04</span><div><h3>The tea pavilion</h3><p>Shōji lattice, layered ceramic eaves, and paper lanterns. A miniature place to share a cup of tea and forget the time.</p></div></article>
+      </div>
+      <div class="dialog-end">木漏れ日 <span>Sunlight, gently filtered through leaves.</span></div>
+    </dialog>
+
+    <aside class="landmark-card" id="landmark-card" aria-live="polite" hidden>
+      <button class="landmark-close" aria-label="Close garden detail"><svg class="icon"><use href="#icon-close"/></svg></button>
+      <span class="control-eyebrow" id="landmark-eyebrow"></span><h3 id="landmark-title"></h3><p id="landmark-description"></p><span class="landmark-japanese" id="landmark-japanese"></span>
+    </aside>
+    <div class="toast" id="toast" role="status"></div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6efe5" />
+    <title>Hanami — Sakura Diorama</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23c83d31'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='30' fill='white'%3E花%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Noto+Serif+JP:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.162.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main class="experience" aria-label="Interactive three-dimensional sakura garden">
+      <header class="masthead">
+        <div class="mon" aria-hidden="true">花</div>
+        <div>
+          <p class="place">KYOTO · SPRING</p>
+          <h1>Hanami</h1>
+          <p class="japanese" lang="ja">花見</p>
+        </div>
+      </header>
+
+      <canvas id="scene" aria-label="A rotatable diorama of a Japanese garden beneath a blooming sakura tree"></canvas>
+
+      <p class="hint"><span aria-hidden="true">↔</span> Drag to wander · Scroll to zoom</p>
+
+      <div class="controls" aria-label="Scene controls">
+        <button class="control is-active" id="orbit-toggle" type="button" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.5 7.2A9 9 0 1 0 21 15M20.5 7.2V2.8m0 4.4h-4.4" />
+          </svg>
+          <span>Drift</span>
+        </button>
+        <button class="control" id="reset-view" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m4 10 8-6 8 6v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z" />
+          </svg>
+          <span>Home</span>
+        </button>
+      </div>
+
+      <div class="season" aria-hidden="true">
+        <span>春</span>
+        <i></i>
+        <small>二〇二六</small>
+      </div>
+
+      <div class="loader" id="loader" role="status">
+        <div class="loader-mark">桜</div>
+        <span>Growing the garden…</span>
+      </div>
+
+      <noscript>This scene needs JavaScript to bloom.</noscript>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

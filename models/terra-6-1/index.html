@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#161b2d">
+  <title>Sakura Sanctuary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Sakura Sanctuary home"><span class="brand-mark">✣</span><span>little worlds <small>STUDIO</small></span></a>
+      <div class="top-right"><span class="edition">A LITTLE MOMENT OF CALM</span><span class="top-star">✣</span></div>
+    </header>
+    <section class="stage" aria-labelledby="title">
+      <div class="scene-wrap"><div id="scene" role="img" aria-label="A voxel diorama of a blooming sakura tree, a red torii gate, stone lanterns and a koi pond on a floating island."></div><div class="scene-glow"></div></div>
+      <div class="intro">
+        <div class="eyebrow"><span></span> AN INTERACTIVE DIORAMA</div>
+        <h1 id="title">Sakura<br><em>Sanctuary</em><span class="title-dot">.</span></h1>
+        <p>A quiet place to pause,<br>beneath the cherry blossoms.</p>
+        <div class="intro-rule"></div>
+        <div class="japanese"><span>桜</span><span>SAKURA<br>さくら</span></div>
+      </div>
+      <aside class="scene-note"><span class="note-num">01 / 03</span><span class="note-line"></span><span>THE SAKURA<br>GARDEN</span></aside>
+      <div class="scene-caption"><span class="caption-icon">✣</span><span>MADE FOR SLOWING DOWN</span></div>
+      <div class="controls" aria-label="Scene controls">
+        <button id="rotate" class="control active" type="button" aria-pressed="true"><span class="control-icon">◉</span><span>Auto rotate</span><span class="switch"><span></span></span></button>
+        <span class="control-divider"></span>
+        <button id="sound" class="control" type="button" aria-pressed="false"><span class="control-icon sound-icon">♫</span><span>Sound</span><span class="sound-state">OFF</span></button>
+      </div>
+      <div class="drag-hint"><span>↔</span> DRAG TO EXPLORE</div>
+    </section>
+    <footer><span>© LITTLE WORLDS STUDIO</span><span>TAKE A BREATH. STAY A WHILE.</span><span>CRAFTED WITH <b>♥</b> &amp; A LITTLE MAGIC</span></footer>
+  </main>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
