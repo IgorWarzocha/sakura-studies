@@ -1,0 +1,425 @@
+:root {
+  --bg-glass: rgba(18, 17, 24, 0.74);
+  --border-subtle: rgba(255, 214, 224, 0.16);
+  --border-active: rgba(255, 168, 192, 0.48);
+  --text-primary: #f7f3f5;
+  --text-muted: rgba(235, 226, 232, 0.68);
+  --sakura: #ffb3c6;
+  --sakura-soft: rgba(255, 179, 198, 0.16);
+  --shadow-lg: 0 14px 40px rgba(8, 6, 14, 0.45);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #141622;
+  color: var(--text-primary);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+#canvas-container {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+#canvas-container:active {
+  cursor: grabbing;
+}
+
+/* Loading Overlay */
+#loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 42%, #242136 0%, #111119 100%);
+  transition: opacity 0.65s ease, visibility 0.65s ease;
+}
+
+#loading-overlay.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-card {
+  text-align: center;
+  padding: 2rem 2.75rem;
+  border-radius: 20px;
+  background: rgba(24, 22, 34, 0.78);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-lg);
+}
+
+.loader-crest {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 66px;
+  height: 66px;
+  margin-bottom: 0.9rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(255, 179, 198, 0.2), rgba(224, 79, 62, 0.22));
+  border: 1px solid rgba(255, 179, 198, 0.35);
+  color: var(--sakura);
+  font-family: "Noto Serif JP", serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  animation: pulseCrest 2s ease-in-out infinite;
+}
+
+@keyframes pulseCrest {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+.loader-title {
+  font-family: "Noto Serif JP", serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.loader-sub {
+  margin-top: 0.35rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Shared HUD Panel */
+.hud-panel {
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-lg);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.hud-hidden {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateY(8px);
+}
+
+/* Top-Left Title Plaque */
+.title-plaque {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px 10px 12px;
+  border-radius: 14px;
+}
+
+.jp-stamp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: linear-gradient(145deg, #c93428, #9e2219);
+  border: 1px solid rgba(255, 220, 210, 0.35);
+  color: #fff6f2;
+  font-family: "Noto Serif JP", serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  writing-mode: vertical-rl;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.title-text h1 {
+  font-family: "Noto Serif JP", serif;
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.title-text p {
+  margin-top: 2px;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+/* Top-Right Actions */
+.quick-actions {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 20;
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 14px;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.icon-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.icon-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+}
+
+.icon-btn.active {
+  background: var(--sakura-soft);
+  border-color: var(--border-active);
+  color: var(--sakura);
+}
+
+.icon-btn:not(.active) .sound-wave {
+  opacity: 0.28;
+}
+
+/* Location Discovery Card */
+.landmark-card {
+  position: fixed;
+  top: 92px;
+  left: 20px;
+  z-index: 25;
+  width: 280px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  transform-origin: top left;
+}
+
+.landmark-card.hidden {
+  opacity: 0;
+  transform: translateY(-6px) scale(0.97);
+  pointer-events: none;
+}
+
+.landmark-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.landmark-close:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--text-primary);
+}
+
+.landmark-jp {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--sakura-soft);
+  border: 1px solid rgba(255, 179, 198, 0.28);
+  color: var(--sakura);
+  font-family: "Noto Serif JP", serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.landmark-card h2 {
+  font-family: "Noto Serif JP", serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.landmark-card p {
+  font-size: 0.81rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* Subtle Walk Reticle */
+.walk-reticle {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 240, 245, 0.48);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.45);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Bottom Control Dock */
+.control-dock {
+  position: fixed;
+  bottom: 34px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 14px;
+  border-radius: 16px;
+  max-width: calc(100vw - 28px);
+  overflow-x: auto;
+}
+
+.control-dock.hud-hidden {
+  transform: translateX(-50%) translateY(14px);
+}
+
+.dock-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.dock-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.dock-divider {
+  width: 1px;
+  height: 22px;
+  background: var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.segmented {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.seg-btn {
+  padding: 5px 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.77rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.seg-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.seg-btn.active {
+  background: var(--sakura-soft);
+  border-color: var(--border-active);
+  color: #ffe8ef;
+  box-shadow: 0 2px 8px rgba(255, 160, 185, 0.14);
+}
+
+.controls-hint {
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  font-size: 0.72rem;
+  color: rgba(240, 234, 240, 0.62);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.controls-hint strong {
+  color: var(--sakura);
+  font-weight: 600;
+}
+
+.restore-ui-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 25;
+  padding: 8px 14px;
+  border-radius: 10px;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.restore-ui-btn.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 980px) {
+  .control-dock {
+    bottom: 28px;
+    padding: 8px 10px;
+    gap: 10px;
+  }
+  .dock-label {
+    display: none;
+  }
+  .controls-hint {
+    display: none;
+  }
+  .landmark-card {
+    width: calc(100vw - 40px);
+    max-width: 300px;
+  }
+}

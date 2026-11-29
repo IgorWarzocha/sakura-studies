@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>桜の聖域 · Sakura Sanctuary — 3D Voxel Diorama</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c93428'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='38' fill='%23fff4f6' font-family='serif'%3E%E6%A1%9C%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay">
+    <div class="loader-card">
+      <div class="loader-crest">桜</div>
+      <div class="loader-title">Sakura Sanctuary</div>
+      <div class="loader-sub">Sculpting voxel diorama…</div>
+    </div>
+  </div>
+
+  <!-- Top Left Title Plaque -->
+  <header class="hud-panel title-plaque" id="hud-header">
+    <div class="jp-stamp" aria-hidden="true">桜庭</div>
+    <div class="title-text">
+      <h1>Sakura Sanctuary</h1>
+      <p>3D Voxel Diorama · <span id="voxel-count-badge">0</span> voxels</p>
+    </div>
+  </header>
+
+  <!-- Top Right Quick Actions -->
+  <div class="hud-panel quick-actions" id="hud-actions">
+    <button id="btn-autorotate" class="icon-btn active" title="Toggle Auto-Orbit (Space)" aria-label="Toggle Auto-Orbit">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+        <polyline points="21 3 21 9 15 9" />
+      </svg>
+      <span>Orbit</span>
+    </button>
+    <button id="btn-audio" class="icon-btn" title="Toggle Ambient Soundscape (M)" aria-label="Toggle Ambient Sound">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+        <path class="sound-wave" d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+        <path class="sound-wave" d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+      </svg>
+      <span>Sound</span>
+    </button>
+    <button id="btn-hide-ui" class="icon-btn" title="Hide UI (H)" aria-label="Hide HUD">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+        <circle cx="12" cy="12" r="3" />
+      </svg>
+      <span>Zen</span>
+    </button>
+  </div>
+
+  <!-- Cultural Landmark Inspector Card -->
+  <aside class="hud-panel landmark-card hidden" id="landmark-card">
+    <button class="landmark-close" id="landmark-close" aria-label="Close card">&times;</button>
+    <div class="landmark-jp" id="landmark-jp">桜</div>
+    <h2 id="landmark-title">Ancient Sakura</h2>
+    <p id="landmark-desc">A sacred cherry tree marking the fleeting beauty of spring.</p>
+  </aside>
+
+  <!-- Hover Hint Pill -->
+  <div class="hover-tooltip hidden" id="hover-tooltip"></div>
+
+  <!-- Bottom Control Bar -->
+  <nav class="hud-panel control-dock" id="hud-dock">
+    <div class="dock-group">
+      <span class="dock-label">Atmosphere</span>
+      <div class="segmented" role="group" aria-label="Time of Day">
+        <button class="seg-btn active" data-time="morning">朝 Morning</button>
+        <button class="seg-btn" data-time="dusk">夕 Dusk</button>
+        <button class="seg-btn" data-time="night">夜 Night</button>
+      </div>
+    </div>
+
+    <div class="dock-divider"></div>
+
+    <div class="dock-group">
+      <span class="dock-label">Viewpoint</span>
+      <div class="segmented" role="group" aria-label="Camera Presets">
+        <button class="seg-btn active" data-cam="overview">Overview</button>
+        <button class="seg-btn" data-cam="sakura">Sakura</button>
+        <button class="seg-btn" data-cam="bridge">Bridge &amp; Koi</button>
+        <button class="seg-btn" data-cam="pavilion">Pavilion</button>
+      </div>
+    </div>
+
+    <div class="dock-divider"></div>
+
+    <div class="dock-group">
+      <span class="dock-label">Petals</span>
+      <div class="segmented" role="group" aria-label="Petal Breeze">
+        <button class="seg-btn" data-wind="calm">Calm</button>
+        <button class="seg-btn active" data-wind="breeze">Breeze</button>
+        <button class="seg-btn" data-wind="flurry">Flurry</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Subtle Hint -->
+  <div class="controls-hint" id="controls-hint">
+    Drag to orbit · Scroll to zoom · Click landmarks to inspect · Press <strong>H</strong> for Zen mode
+  </div>
+
+  <!-- Restore UI Button (shown in Zen mode) -->
+  <button id="btn-show-ui" class="hud-panel restore-ui-btn hidden" title="Show UI (H)">Show UI</button>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

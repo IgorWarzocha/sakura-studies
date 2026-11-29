@@ -8,7 +8,7 @@ From `website/`, run `npm ci` with Node 22.18 or newer, then `npm run check` to 
 
 ## Publish a study
 
-1. Put only files ready for publication under `website/public/models/`. Add the study to the catalog in `website/site/picker.tsx`. Keep benchmark workspaces and snapshots out of this public repository.
+1. Put only files ready for publication under `website/public/models/`. Add the study to `website/site/studies.ts` for Pi or `website/site/gemini-studies.ts` for Antigravity CLI. The picker and comparison page share this catalog. Keep benchmark workspaces and snapshots out of this public repository.
 2. Review and commit the source changes, then run `npm run check` from `website/`. The build reads study files from the current commit, not the working tree.
 3. Push the reviewed source to `main` as `IgorWarzocha`. The **Publish Sakura Studies** workflow checks the source, builds the static files and deploys them to Pages. Do not commit built output.
 4. Once the workflow succeeds, open the public picker and test the study in its preview and full view.

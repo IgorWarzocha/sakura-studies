@@ -1,0 +1,99 @@
+body {
+  background: #211f1d;
+  color: #f3eee7;
+}
+
+.comparison {
+  width: min(100%, 1220px);
+  margin-inline: auto;
+  padding: clamp(16px, 4vw, 56px);
+}
+
+.comparison-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #49433e;
+}
+
+.run-tables {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px;
+  align-items: start;
+  padding-block: 28px;
+}
+
+.run-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.run-table caption {
+  margin-bottom: 10px;
+  text-align: left;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.run-table :is(th, td) {
+  padding: 8px 4px;
+  border-bottom: 1px solid #49433e;
+  text-align: left;
+}
+
+.run-table thead th {
+  color: #beb5ae;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.run-table :is(th, td):not(:first-child) {
+  width: 30%;
+  text-align: right;
+}
+
+.comparison a:not(.icon-link) {
+  color: #f1bdb5;
+  text-decoration-color: #97706c;
+  text-underline-offset: 3px;
+}
+
+.comparison a:hover {
+  text-decoration-color: #fff;
+}
+
+.comparison a:focus-visible {
+  outline: 2px solid #e6aaa0;
+  outline-offset: 3px;
+}
+
+.run-table td {
+  font-variant-numeric: tabular-nums;
+}
+
+.token-count,
+.missing {
+  color: #beb5ae;
+  font-size: 12px;
+}
+
+.token-count {
+  display: block;
+}
+
+.comparison-note {
+  max-width: 76ch;
+  margin: 0;
+  color: #beb5ae;
+  font-size: 13px;
+}
+
+@media (max-width: 800px) {
+  .run-tables {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+}

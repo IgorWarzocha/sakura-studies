@@ -67,13 +67,17 @@ await Promise.all([
     join(solDir, 'study.html'),
     solHtml.replaceAll('href="/?model=', 'href="../../?model='),
   ),
-  ...['index.html', 'picker.css', 'favicon.svg'].map((file) =>
-    copyFile(join(root, 'site', file), join(destination, file)),
-  ),
+  ...[
+    'index.html',
+    'picker.css',
+    'comparison.html',
+    'comparison.css',
+    'favicon.svg',
+  ].map((file) => copyFile(join(root, 'site', file), join(destination, file))),
   build({
     absWorkingDir: root,
-    entryPoints: ['site/picker.tsx'],
-    outfile: join(destination, 'picker.js'),
+    entryPoints: ['site/picker.tsx', 'site/comparison.tsx'],
+    outdir: destination,
     bundle: true,
     minify: true,
     format: 'esm',

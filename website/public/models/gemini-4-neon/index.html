@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>桜の庭園 — Sakura Sanctuary 3D Voxel Diorama</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c93b47'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff7f4' font-family='serif' font-size='38'%3E%E6%A1%9C%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body data-theme="morning">
+  <div id="canvas-container"></div>
+
+  <!-- Minimalist Floating Title Plaque -->
+  <header class="title-card" aria-label="Diorama Title">
+    <div class="title-seal" aria-hidden="true">桜</div>
+    <div class="title-text">
+      <h1>Sakura Sanctuary</h1>
+      <p class="subtitle">桜の庭園 &middot; 3D Voxel Diorama</p>
+    </div>
+  </header>
+
+  <!-- Floating Scene Stats / Hint -->
+  <div class="hint-pill" id="hint-pill">
+    <span>Drag to orbit</span>
+    <span class="dot"></span>
+    <span>Click pond or tree</span>
+    <span class="dot"></span>
+    <span>Space for breeze</span>
+  </div>
+
+  <!-- Bottom Floating Control Dock -->
+  <nav class="control-dock" aria-label="Scene Controls">
+    <!-- Time of Day Selector -->
+    <div class="control-group" role="group" aria-label="Atmosphere">
+      <span class="group-label">Light</span>
+      <div class="segmented" id="lighting-controls">
+        <button class="seg-btn active" data-preset="morning" title="Soft Spring Morning">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <span>Morning</span>
+        </button>
+        <button class="seg-btn" data-preset="sunset" title="Golden Hanami Sunset">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 10V2M4.93 10.93l1.41 1.41M2 18h2M20 18h2M19.07 10.93l-1.41 1.41M22 22H2M8 18a4 4 0 0 1 8 0"/></svg>
+          <span>Sunset</span>
+        </button>
+        <button class="seg-btn" data-preset="night" title="Moonlit Lantern Night">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>Moonlit</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Camera Presets -->
+    <div class="control-group" role="group" aria-label="Camera Views">
+      <span class="group-label">View</span>
+      <div class="segmented" id="camera-controls">
+        <button class="seg-btn active" data-cam="overview">Overview</button>
+        <button class="seg-btn" data-cam="sakura">Sakura</button>
+        <button class="seg-btn" data-cam="pavilion">Tea House</button>
+        <button class="seg-btn" data-cam="pond">Koi Pond</button>
+        <button class="seg-btn" data-cam="torii">Torii</button>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Feature Toggles -->
+    <div class="control-group toggles" role="group" aria-label="Scene Toggles">
+      <button class="icon-btn active" id="btn-orbit" title="Toggle Auto-Orbit" aria-pressed="true">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+        <span>Orbit</span>
+      </button>
+      <button class="icon-btn active" id="btn-petals" title="Toggle Falling Petals" aria-pressed="true">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2C9 6 6 9 6 13a6 6 0 0 0 12 0c0-4-3-7-6-11z"/></svg>
+        <span>Petals</span>
+      </button>
+      <button class="icon-btn" id="btn-gust" title="Trigger Sakura Blossom Gust (Space)">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+        <span>Gust</span>
+      </button>
+      <button class="icon-btn" id="btn-hud" title="Toggle UI Visibility (H)">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loading-overlay">
+    <div class="loader-card">
+      <div class="loader-seal">桜</div>
+      <div class="loader-title">Sculpting Voxel Garden</div>
+      <div class="loader-bar"><div class="loader-fill" id="loader-fill"></div></div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

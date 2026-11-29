@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>桜の渓谷 — Sakura Valley Explorable 3D Voxel World</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c93b47'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff7f4' font-family='serif' font-size='38'%3E%E6%A1%9C%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./landscape/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body data-theme="morning" data-mode="walk">
+  <div id="canvas-container"></div>
+
+  <!-- Subtle Center Reticle in Pointer-Lock Walk Mode -->
+  <div class="reticle" id="reticle" aria-hidden="true"></div>
+
+  <!-- Minimalist Floating Title & Live Location Plaque -->
+  <header class="title-card" aria-label="World Title">
+    <div class="title-seal" aria-hidden="true">桜</div>
+    <div class="title-text">
+      <div class="title-row">
+        <h1>Sakura Valley</h1>
+        <span class="badge" id="mode-badge">Explore</span>
+      </div>
+      <p class="subtitle" id="zone-subtitle">千本鳥居 &middot; Torii Avenue</p>
+    </div>
+  </header>
+
+  <!-- Context-Sensitive Controls Hint -->
+  <div class="hint-pill" id="hint-pill">
+    <span id="hint-text">WASD to walk &middot; Drag or click to look &middot; Click ground to stroll</span>
+  </div>
+
+  <!-- Subtle Zone Arrival Banner -->
+  <div class="zone-banner" id="zone-banner" aria-live="polite">
+    <span class="zone-jp" id="banner-jp">千本鳥居</span>
+    <span class="zone-en" id="banner-en">Torii Avenue</span>
+  </div>
+
+  <!-- Bottom Floating Control Dock -->
+  <nav class="control-dock" aria-label="World Controls">
+    <!-- Mode Switcher -->
+    <div class="control-group" role="group" aria-label="Navigation Mode">
+      <span class="group-label">Mode</span>
+      <div class="segmented" id="mode-controls">
+        <button class="seg-btn active" data-mode="walk" title="Walk on foot (WASD / Click-to-Walk / Mouse Look)">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="2"/><path d="M9 20l2-6 3 2v4M13 10l-3 2-3-1M13 10l3 3 2-1"/></svg>
+          <span>Walk</span>
+        </button>
+        <button class="seg-btn" data-mode="orbit" title="Aerial Orbit Drone Camera">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          <span>Aerial</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Time of Day Selector -->
+    <div class="control-group" role="group" aria-label="Atmosphere">
+      <span class="group-label">Light</span>
+      <div class="segmented" id="lighting-controls">
+        <button class="seg-btn active" data-preset="morning" title="Spring Morning (1)">Morning</button>
+        <button class="seg-btn" data-preset="sunset" title="Golden Sunset (2)">Sunset</button>
+        <button class="seg-btn" data-preset="night" title="Moonlit Lantern Night (3)">Moonlit</button>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Fast-Travel Landmarks -->
+    <div class="control-group" role="group" aria-label="Landmarks">
+      <span class="group-label">Travel</span>
+      <div class="segmented" id="landmark-controls">
+        <button class="seg-btn active" data-spot="torii">Torii</button>
+        <button class="seg-btn" data-spot="sakura">Sakura</button>
+        <button class="seg-btn" data-spot="bridge">Bridge</button>
+        <button class="seg-btn" data-spot="pavilion">Tea House</button>
+        <button class="seg-btn" data-spot="bamboo">Bamboo</button>
+        <button class="seg-btn" data-spot="pagoda">Pagoda</button>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Interactive Toggles -->
+    <div class="control-group toggles" role="group" aria-label="Actions">
+      <button class="icon-btn" id="btn-gust" title="Trigger Sakura Breeze (B)">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+        <span>Breeze</span>
+      </button>
+      <button class="icon-btn" id="btn-hud" title="Photo Mode / Hide UI (H)">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loading-overlay">
+    <div class="loader-card">
+      <div class="loader-seal">桜</div>
+      <div class="loader-title" id="loader-status">Sculpting Sakura Valley...</div>
+      <div class="loader-bar"><div class="loader-fill" id="loader-fill"></div></div>
+    </div>
+  </div>
+
+  <script type="module" src="./landscape/main.js"></script>
+</body>
+</html>
