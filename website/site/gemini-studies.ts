@@ -2,7 +2,7 @@ import { geminiRun } from './study-usage';
 import type { Rate } from './study-usage';
 
 // Google standard text rates per million tokens on 29 November 2026.
-// Landscape usage is the session delta after the two diorama turns.
+// Landscape usage excludes the two diorama turns and includes any child runs.
 const rates = {
   carbon: { input: 2, cacheRead: 0.1, output: 10 },
   neon: { input: 3, cacheRead: 0.15, output: 15 },
@@ -47,6 +47,20 @@ export const geminiStudies = [
       cacheRead: 4286483,
       response: 89449,
       thinking: 29315,
+    }),
+  },
+  {
+    id: 'gemini-4-carbon-landscape',
+    name: 'Gemini 4 Carbon',
+    title: 'Yamazakura Valley',
+    kind: 'landscape',
+    path: '/models/gemini-4-carbon/landscape.html',
+    // Parent landscape delta plus three independent Carbon child sessions.
+    run: geminiRun(rates.carbon, {
+      input: 551202,
+      cacheRead: 12425643,
+      response: 194631,
+      thinking: 113373,
     }),
   },
   {

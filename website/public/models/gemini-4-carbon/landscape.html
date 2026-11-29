@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Yamazakura Valley — Explorable 3D Voxel Japanese Landscape</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1822'/%3E%3Cpath d='M32 10c5 7 7 14 0 20-7-6-5-13 0-20zm21 15c-5 7-12 10-19 5 4-8 11-8 19-5zm-8 25c-8-3-13-9-10-17 9 2 11 9 10 17zm-26 0c-1-8 1-15 10-17 3 8-2 14-10 17zM11 25c8-3 15-3 19 5-7 5-14 2-19-5z' fill='%23ff8fb4'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23fff3f7'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="landscape/css/landscape.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body data-mood="haru" data-mode="walk">
+  <div id="canvas-container" aria-label="Explorable 3D Voxel Japanese Sakura Valley"></div>
+
+  <!-- Loading Veil -->
+  <div id="loader" class="loader">
+    <div class="loader-inner">
+      <div class="loader-seal" aria-hidden="true">山桜</div>
+      <h1 class="loader-title">山桜の里</h1>
+      <p class="loader-subtitle">Generating explorable 3D voxel valley, shrine &amp; mountain horizon…</p>
+      <div class="loader-bar-track">
+        <div id="loader-bar" class="loader-bar-fill"></div>
+      </div>
+      <p id="loader-status" class="loader-status">Initializing chunked voxel engine</p>
+    </div>
+  </div>
+
+  <!-- Subtle First-Person Reticle (shown when pointer is locked) -->
+  <div id="reticle" class="reticle hidden" aria-hidden="true"></div>
+
+  <!-- Contextual World Interaction Toast -->
+  <button id="interaction-prompt" class="interaction-prompt hidden" type="button">
+    <span class="key-cap">E</span>
+    <span id="interaction-text">Ring the Shrine Bonshō Bell</span>
+  </button>
+
+  <!-- Top Editorial Header & Live Valley Minimap -->
+  <header class="hud-header">
+    <div class="header-left">
+      <div class="brand-mark">
+        <span class="hanko-stamp" aria-hidden="true">山桜</span>
+        <div class="brand-text">
+          <div class="jp-eyebrow">探索型風景 ・ 山桜の里</div>
+          <h1 class="scene-title">Yamazakura Valley</h1>
+        </div>
+      </div>
+
+      <a class="diorama-link" href="index.html" title="Open the original miniature pedestal diorama">
+        Original Diorama ↗
+      </a>
+    </div>
+
+    <div class="header-right">
+      <div class="telemetry-stack">
+        <div class="stats-pill" title="Chunked voxel landscape statistics">
+          <span class="stats-dot"></span>
+          <span id="voxel-stats">Generating valley…</span>
+        </div>
+        <div id="location-pill" class="location-pill">
+          Sacred Valley Approach
+        </div>
+      </div>
+
+      <div class="minimap-card" title="Click map to fast-travel across the valley">
+        <canvas id="minimap-canvas" width="120" height="120"></canvas>
+        <span class="compass-n" aria-hidden="true">北</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Controls Guide Pill -->
+  <div class="hud-hint" id="hud-hint">
+    <strong>WASD / Arrows</strong> Walk · <strong>Shift</strong> Sprint · <strong>Space</strong> Jump · <strong>Drag or Click</strong> Look · <strong>V</strong> Switch Walk / Aerial
+  </div>
+
+  <!-- Bottom Control Dock -->
+  <nav class="hud-dock" aria-label="Valley Exploration Controls">
+    <!-- Exploration Mode Toggle -->
+    <div class="control-group" role="group" aria-label="Exploration mode">
+      <span class="group-label">Mode</span>
+      <div class="segmented-buttons mode-switch">
+        <button class="chip-btn active" data-mode-btn="walk" title="First-Person Ground Explorer (V)">
+          <span class="jp-char">歩</span> Walk
+        </button>
+        <button class="chip-btn" data-mode-btn="aerial" title="Scenic Aerial Free-Orbit Camera (V)">
+          <span class="jp-char">空</span> Aerial
+        </button>
+      </div>
+    </div>
+
+    <div class="dock-divider" aria-hidden="true"></div>
+
+    <!-- Fast-Travel Landmarks -->
+    <div class="control-group" role="group" aria-label="Fast-travel landmarks">
+      <span class="group-label">Travel</span>
+      <div class="segmented-buttons">
+        <button class="chip-btn active" data-landmark-btn="bridge">Bridge</button>
+        <button class="chip-btn" data-landmark-btn="sacredTree">Sacred Sakura</button>
+        <button class="chip-btn" data-landmark-btn="senbonTorii">Senbon Torii</button>
+        <button class="chip-btn" data-landmark-btn="shrine">Shrine &amp; Bell</button>
+        <button class="chip-btn" data-landmark-btn="bambooTea">Tea &amp; Bamboo</button>
+        <button class="chip-btn" data-landmark-btn="irisMarsh">Iris Marsh</button>
+        <button class="chip-btn" data-landmark-btn="overview">Valley Vista</button>
+      </div>
+    </div>
+
+    <div class="dock-divider" aria-hidden="true"></div>
+
+    <!-- Time of Day / Atmosphere -->
+    <div class="control-group" role="group" aria-label="Atmosphere">
+      <span class="group-label">Sky</span>
+      <div class="segmented-buttons">
+        <button class="chip-btn active" data-mood-btn="haru" title="Crisp Spring Morning">
+          <span class="jp-char">朝</span> Morning
+        </button>
+        <button class="chip-btn" data-mood-btn="asagiri" title="Misty Mountain Dawn">
+          <span class="jp-char">霧</span> Mist
+        </button>
+        <button class="chip-btn" data-mood-btn="tasogare" title="Golden Hour Sunset">
+          <span class="jp-char">茜</span> Sunset
+        </button>
+        <button class="chip-btn" data-mood-btn="yozakura" title="Starlit Night &amp; Lanterns">
+          <span class="jp-char">夜</span> Yozakura
+        </button>
+      </div>
+    </div>
+
+    <div class="dock-divider" aria-hidden="true"></div>
+
+    <!-- World Actions & Audio -->
+    <div class="control-group" role="group" aria-label="Actions">
+      <div class="segmented-buttons">
+        <button id="btn-bell" class="icon-chip" title="Ring the Shrine Bonshō Bronze Bell">
+          <span class="jp-char">鐘</span> Bell
+        </button>
+        <button id="btn-fubuki" class="icon-chip" title="Toggle Sakura Fubuki Blossom Gale" aria-pressed="false">
+          Fubuki
+        </button>
+        <button id="btn-audio" class="icon-chip" title="Toggle Spatial Koto, River &amp; Footstep Soundscape" aria-pressed="false">
+          Sound
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Modular Landscape Scripts (compatible with both HTTP and file://) -->
+  <script defer src="landscape/js/chunkedVoxelEngine.js"></script>
+  <script defer src="landscape/js/valleyBuilder.js"></script>
+  <script defer src="landscape/js/horizonBackdrop.js"></script>
+  <script defer src="landscape/js/valleyLife.js"></script>
+  <script defer src="landscape/js/explorerControls.js"></script>
+  <script defer src="landscape/js/landscapeAudio.js"></script>
+  <script defer src="landscape/js/landscapeApp.js"></script>
+
+  <!-- Three.js CDN Bootstrap -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+    import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+    import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    const start = () => {
+      if (window.SakuraLandscape && typeof window.SakuraLandscape.boot === 'function') {
+        window.SakuraLandscape.boot({
+          THREE,
+          OrbitControls,
+          EffectComposer,
+          RenderPass,
+          UnrealBloomPass,
+          ShaderPass,
+          OutputPass,
+          RoomEnvironment
+        });
+      } else {
+        requestAnimationFrame(start);
+      }
+    };
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', start);
+    } else {
+      start();
+    }
+  </script>
+</body>
+</html>

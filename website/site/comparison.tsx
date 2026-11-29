@@ -93,9 +93,9 @@ function Comparison() {
         <RunTable source="pi" label="GPT · Pi" />
       </div>
       <p className="comparison-note">
-        Dioramas include both passes. Landscapes exclude diorama work. Pi
-        totals include delegated calls where used. Token totals include cached
-        input and thinking. Costs come from Pi estimates or the{' '}
+        Dioramas include both passes. Landscapes exclude diorama work and
+        include delegated calls where used. Token totals include cached input
+        and thinking. Costs come from Pi estimates or the{' '}
         <a href="https://aistudio.google.com/docs/pricing">Google API rates</a>{' '}
         in effect on 29 November 2026.
       </p>
