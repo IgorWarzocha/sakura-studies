@@ -1,0 +1,24 @@
+{
+  "name": "sakura-studies",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "build": "node scripts/build-site.mjs",
+    "check": "npm run --silent validate && npm run --silent build",
+    "validate": "tsc && oxlint site scripts",
+    "format": "oxfmt"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.19",
+    "esbuild": "0.28.2",
+    "oxfmt": "0.61.0",
+    "oxlint": "1.76.0",
+    "oxlint-tsgolint": "7.0.2001",
+    "preact": "10.29.8",
+    "typescript": "5.9.3"
+  },
+  "type": "module"
+}
